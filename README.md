@@ -16,6 +16,8 @@ We characterize parabolic uniform rectifiability by two singular integrals. One 
 - `paper/parabolic_uniform_rectifiability_two_singular_integrals_v1.tex`: its LaTeX source.
 - `SHA256SUMS`: checksums of the files.
 
+Earlier versions remain available at their tags.
+
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
