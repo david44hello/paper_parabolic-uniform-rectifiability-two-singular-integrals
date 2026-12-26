@@ -1,0 +1,1655 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,esint,bm,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Two Singular Integrals Together Characterize Parabolic Uniform Rectifiability in Every Codimension},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+
+\title[Two singular integrals and parabolic uniform rectifiability]{Two Singular Integrals Together Characterize Parabolic Uniform Rectifiability in Every Codimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 28A75; Secondary 42B20, 35K05, 43A80}
+\keywords{parabolic uniform rectifiability, singular integrals, parabolic Riesz transform, heat kernel, strong geometric lemma, David--Semmes problem, Heisenberg group}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25646288}{December 26, 2026, 04:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KSNDK.MJXGM}{mathpreprints.org/KSNDK.MJXGM}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We characterize parabolic uniform rectifiability by two singular integrals.
+One is the spatial parabolic Riesz transform. The other has scalar kernel
+$\partial_t[t(|x|^4+16t^2)^{-s/4}]$ and detects concentration in time.
+For a parabolically $s$-regular measure in $d$ spatial dimensions,
+$0<s<d+2$, simultaneous boundedness forces $s=k+2$ with $k$ a
+nonnegative integer and is equivalent to a square estimate for distances to
+vertical $k$-planes. Uniformly large time projections of balls can replace the
+scalar test. Under either joint criterion the time marginals of ball
+restrictions obey a uniform power estimate.
+The time-even part of the spatial transform suffices in both criteria.
+For $s=k+2$ with $k$ a nonnegative integer, the higher spatial dimension
+condition of Hoffman and Jaye together with $L^2$ boundedness of the spatial
+transform guarantees the square estimate exactly in codimensions one and two.
+The square
+estimate implies $L^2$ bounds for all smooth spatially odd
+Calder\'on--Zygmund kernels of dimension $s$, including when $k=0$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KSNDK.MJXGM}{mathpreprints.org/KSNDK.MJXGM} and \href{https://github.com/david44hello/paper_parabolic-uniform-rectifiability-two-singular-integrals/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 04:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25646288}{doi:10.5281/zenodo.25646288} (latest \href{https://doi.org/10.5281/zenodo.25646287}{25646287}) \textperiodcentered{} \href{https://github.com/david44hello/paper_parabolic-uniform-rectifiability-two-singular-integrals/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+
+\section{Which part of a space-time measure does the heat kernel see?}
+In the metric of the heat equation, a time interval of length $r^2$ has
+diameter comparable to $r$. A flat set with $k$ spatial directions and
+one unrestricted time direction thus has dimension $k+2$.
+A singular integral odd in space cancels on such a plane. It can also
+cancel on a set with more spatial directions and a thinner time factor.
+Worse, the spatial gradient of the heat kernel vanishes between \emph{any}
+two distinct points at the same time.
+We give a second operator that resolves both ambiguities.
+A different way to resolve them is to ask how much time is represented in
+each ball, without imposing any bound on the mass at those times.
+Hoffman and Jaye \cite{HJ} deduced the square estimate from bounds for
+all admissible spatially odd kernels together with a condition excluding
+products of higher spatial dimension. Here two kernels, one spatially odd
+and one spatially even, suffice in every codimension without assuming that
+condition.
+
+\subsection{Main results}
+On $\R^d\times\R$ with $d\ge1$, write
+\[
+ \rho(x,t)=(|x|^4+16t^2)^{1/4},\quad
+ \delta_r(x,t)=(rx,r^2t),\quad d(p,q)=\rho(p-q).
+\]
+The letter $d$ without arguments denotes the spatial dimension.
+Let $\mu$ be a positive Radon measure with support $E$, $D=\diam E\in(0,\infty]$,
+and for some $0<s<d+2$ suppose
+\[
+ C_0^{-1}r^s\le\mu(B(p,r))\le C_0 r^s,\qquad p\in E,\quad 0<r<D.
+\]
+We call this $s$-Ahlfors--David regularity (ADR). Upper growth, up to
+a constant, then holds on all balls by covering. Write $p=(x_p,t_p)$.
+For $t\ne0$ put
+\[
+ J_s(x,t)=|t|^{-(s+1)/2}e^{-|x|^2/(4|t|)},\qquad
+ A_s(x,t)=xJ_s(x,t),\qquad R_s(x,t)={\bf1}_{t>0}A_s(x,t),
+\]
+setting all three to zero at $t=0,\ x\ne0$. For $s=d+1$, $R_s$ is a
+nonzero multiple of the spatial gradient of the fundamental solution of
+the heat equation. Our other kernel is
+\begin{equation}\label{eq:Q}
+ Q_s(x,t)=\partial_t(t\rho(x,t)^{-s})
+       =\rho(x,t)^{-s}\left(1-\frac{8st^2}{\rho(x,t)^4}\right).
+\end{equation}
+The derivative here and throughout kernel definitions is taken off the origin.
+Say that a kernel $K$ is bounded on $L^2(\mu)$, or simply bounded, if
+\begin{equation}\label{eq:bound}
+ \sup_{0<a<b<\infty}\|T_{K,a,b}\|_{L^2(\mu)\to L^2(\mu)}<\infty,\qquad
+ T_{K,a,b}f(p)=\int_{a<d(p,q)<b}K(p-q)f(q)\dd\mu(q),
+\end{equation}
+using the Euclidean norm for vector outputs. All balls without a bar
+are open. We will also obtain
+$L^2$ bounds for the maximal lower truncation
+$\sup_{a>0}|T_{K,a,\infty}f|$. The integral at infinity converges by
+Cauchy--Schwarz and growth. Such a maximal bound implies \eqref{eq:bound}
+by subtracting the two lower truncations at $a$ and at $b'$ and taking
+$b'\uparrow b$.
+
+For $s=k+2$, $k\in\{0,\ldots,d-1\}$, set
+\[
+ \beta_\mu(p,r)^2=\inf_P r^{-s-2}\int_{B(p,r)}d(q,P)^2\dd\mu(q),
+ \qquad P=(a+V)\times\R,\ \dim V=k .
+\]
+The distance in the integral is just the spatial distance to $a+V$.
+As in \cite[\S2.7]{HJ}, with an equivalent ADR normalization,
+parabolic uniform rectifiability
+means the strong geometric lemma
+\begin{equation}\tag{S}\label{eq:S}
+ \int_{B(p,R)}\int_0^R\beta_\mu(q,r)^2\frac{\dd r}{r}\dd\mu(q)
+ \le C R^s,\qquad p\in E,\quad R>0 .
+\end{equation}
+Let $\pi(x,t)=t$. Our projection condition is that there exist a
+constant $c>0$, independent of $p,r$, such that
+\begin{equation}\tag{P}\label{eq:P}
+ |\pi(E\cap\overline B(p,r))|\ge c r^2,\qquad p\in E,\quad 0<r<D ,
+\end{equation}
+where $|\cdot|$ on the line denotes Lebesgue measure. Open balls give an
+equivalent condition by decreasing the radius.
+
+\begin{theorem}\label{thm:main}
+For an $s$-ADR measure as above the following are quantitatively equivalent.
+\begin{enumerate}[label=(\roman*)]
+ \item $s=k+2$ for an integer $0\le k<d$ and \eqref{eq:S} holds.
+ \item $R_s$ and $Q_s$ are bounded.
+ \item $R_s$ is bounded and \eqref{eq:P} holds.
+\end{enumerate}
+In either test $R_s$ can be replaced by $A_s$, twice its time-even part.
+Under these conditions $Q_s$ and every smooth spatially odd kernel $K$
+with $K(-x,t)=-K(x,t)$ and
+\begin{equation}\label{eq:oddclass}
+ |\partial_x^\alpha\partial_t^j K(x,t)|\le C_{\alpha,j}\rho(x,t)^{-s-|\alpha|-2j}
+\end{equation}
+have bounded maximal lower truncations. There are $C<\infty$ and $\theta>0$
+such that, for every Borel $U\subset\R$, $p\in E$ and $0<r<D$,
+\begin{equation}\label{eq:power}
+ \mu(B(p,r)\cap\pi^{-1}U)\le C r^s (|U|/r^2)^\theta.
+\end{equation}
+\end{theorem}
+In \eqref{eq:oddclass} the inequalities are required off the origin
+for all spatial multiindices $\alpha$ and integers $j\ge0$.
+Quantitative bounds may depend on $d,s,C_0$, the constants in the hypothesis
+used, and, for general kernels, on the kernel estimates. In particular
+the time marginal of each ball $B(p,r)$ as in \eqref{eq:power}
+is absolutely continuous. Its density
+after scaling the ball to radius one and its mass by $r^{-s}$ is uniformly
+in $L^{1+\eps}$ for some $\eps>0$. Take $0<\theta<1$ by reduction,
+apply \eqref{eq:power} to superlevel sets and integrate their lengths.
+
+We recall the higher spatial dimension condition (HSDC) of \cite{HJ}.
+For $s=k+2$ and $m=k+1,k+2$ consider $s$-ADR measures with the same
+regularity constant $C_0$ (up to the diameter of their own support)
+that agree in $B(p,3r)$ with a product
+$\mathcal H^m|_{a+V}\otimes\lambda$, where $\dim V=m$ and $\lambda$ is
+a nonzero positive Radon measure on the time line. Spatial Hausdorff
+measure is normalized as Lebesgue measure. Write $a_m(p,r)$ for the infimum over
+these measures $\nu$ of
+\[
+ r^{-s-1}\sup_{\Lip f\le1,\ \supp f\subset B(p,3r)}
+ \left|\int f\dd(\mu-\nu)\right|
+\]
+with empty infimum $+\infty$ (in particular for $m>d$).
+HSDC requires, for some $\eps>0$, the estimate
+\eqref{eq:S} with $\beta_\mu(q,r)^2$ replaced by
+$\mathbf1_{\min(a_{k+1}(q,r),a_{k+2}(q,r))<\eps}$.
+\begin{theorem}\label{thm:hsdc}
+Let $s=k+2$ with $k$ an integer, $0\le k<d$. In codimensions one and two, that is,
+$d-k\le2$, condition \eqref{eq:S} is equivalent to the conjunction of
+HSDC and boundedness of $R_s$. The same equivalence holds with $A_s$
+in place of $R_s$. In every higher codimension there is a compactly
+supported $s$-ADR measure satisfying HSDC on which $R_s$ and $A_s$ vanish on all
+distinct pairs and \eqref{eq:S} fails.
+\end{theorem}
+
+\subsection{Prior work and proof strategy}
+Hoffman and Jaye \cite[Theorem 1.2, Conjecture 1.3 and \S7]{HJ}
+proved the implication from the full spatially odd class under HSDC,
+constructed the product obstructions, and asked whether HSDC together
+with boundedness of $R_s$ suffices in codimension one.
+A proof by Hoffman in that codimension for unbounded
+supports has been announced in \cite[\S1.5]{MMP}. We credit that implication
+to Hoffman. Our argument treats bounded and unbounded supports together.
+In the other direction, \cite[Theorem 1.6]{HJ} states boundedness
+of the full admissible class in parabolic codimension one, drawing on
+the work of Bortz, Hoffman, Hofmann, Luna-Garc\'ia and Nystr\"om.
+For the extension of the regular graph estimate to arbitrary codimension,
+including $k=0$, see \cite[Theorem 1.5 and Appendix B]{Hof}.
+Hoffman also uses time symmetrization in \cite[\S2.3]{Hof}.
+The graph theorem \cite[Theorem 1.1]{Hof} treats small Lipschitz
+graphs, and \cite[Theorem 1.3]{HHM} assumes bilateral approximation by
+unions of planes for $k\ge1$. We impose neither assumption.
+The additional operator in \eqref{eq:Q} is even in space, outside the
+class in \cite{HJ}.
+
+Our proof uses the normal-height method of \cite{OpenAI} and follows
+closely the Heisenberg development of Cao \cite{Cao}:
+Sections~\ref{sec:converse}, \ref{sec:seeds} and \ref{sec:propagation}
+run parallel to his Sections 4, 5 and 6. We use his
+stopped-tree estimate directly and adapt his plane comparisons, local
+tests, descent by tangents and stopping argument. We give the adaptations because
+the heat factor is flat to infinite order on the entire punctured time
+slice, whereas it gives a nondegenerate energy on the time axis.
+At a half-space contact the missing positivity can be supplied by two
+separated times. The same observation works in the compactness argument
+for normalized heights. On a limiting plane the multiplier is a real
+part of a square root, including for $k=0$.
+
+The proof in the opposite direction uses dilation differences to implement
+plane moment conditions without homogeneity. For $Q_s$ we localize
+the primitive $t\rho^{-s}$ by even cutoffs before differentiating, as Cao
+does for the inversion-symmetric part of his kernel \cite[\S4.4]{Cao}.
+The localized primitive integrates to zero on every vertical plane. To recover
+\eqref{eq:power} we smooth only in time and bound the entropy production
+by the square sum of plane discrepancies. The scalar kernel also yields
+an analytic alternative to the product exclusion in Cao's Heisenberg
+theorem, as explained at the end.
+\section{Plane measures on trees}\label{sec:geometry}
+
+For $s=k+2$ let $m_P$ be spatial $k$-dimensional volume on the
+horizontal factor of $P$ times Lebesgue measure in time. Put
+\[
+ \alpha_L(p,r)=r^{-s-1}\inf_{c\ge0,P}
+ \sup_{\Lip f\le1,\ \supp f\subset B(p,Lr)}
+ \left|\int f\dd(\mu-cm_P)\right|,\qquad L\ge1 .
+\]
+We specify how a geometric input from \cite{Cao} applies. In particular
+the comparison uses the group distance, even for tests initially defined
+only on parabolic space.
+
+\begin{lemma}\label{lem:alpha}
+Use a dyadic lattice on $E$ as in \cite[\S2.1]{Cao}, with
+$B(p_Q,c_*\ell(Q))\cap E\subset Q\subset B(p_Q,C_*\ell(Q))$,
+$\ell(Q)<D$, thinning the lattice as there. Fix $H>10(1+C_*)$.
+For each finite tree $\mathcal T$ with top $S$ containing all ancestors
+of its members up to $S$, and each fixed $L\ge1$,
+\[
+ \sum_{Q\in\mathcal T}\alpha_L(p_Q,\ell(Q))^2\mu(Q)
+ \lesssim_{L,H} \mu(S)+\sum_{Q\in\mathcal T}\beta_\mu(p_Q,H\ell(Q))^2\mu(Q).
+\]
+The lattice ratio can be fixed before $L$. Under \eqref{eq:S}, for
+every $p\in E$ and $R>0$,
+\begin{equation}\label{eq:alpha-cont}
+ \int_{B(p,R)}\int_0^R\alpha_L(q,r)^2\frac{\dd r}{r}\dd\mu(q)
+ \lesssim_L R^s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Embed the space isometrically as the subgroup $G=W\times\R$,
+$W=\R^d\times\{0\}$ in $\HH^d$, with product
+$(z,t)(w,u)=(z+w,t+u+\langle Jz,w\rangle/2)$ for the standard complex
+structure $J$. The ambient infimum defining $\beta$ equals ours.
+Indeed a horizontal affine $k$-plane projects orthogonally onto a plane in
+$W$ of dimension at most $k$, which can be enlarged to dimension $k$.
+This decreases distances on $G$, and our planes are ambient competitors.
+
+For $r<D$ we claim $\alpha_L(p,r)\lesssim_L\alpha^{\rm amb}_{10L}(p,r)$.
+Translate and rescale to $p=0,r=1$. Consider an ambient approximant
+$c m_P$ with discrepancy $\eta$ on $B(0,10L)$. We may suppose $\eta$
+sufficiently small depending on $L$, since the zero model suffices
+otherwise. A tent in $B(0,1/2)$ and the lower bound for $\mu$ imply
+that $P$ meets that ball and $c\gtrsim 1$. A larger tent gives $c\lesssim1$.
+Testing against distance to $G$ times a cutoff gives
+\[
+ \int_{P\cap B(0,5L)}|\operatorname{proj}_{W^\perp}z|\dd m_P(z,t)
+ \lesssim_L\eta .
+\]
+On the horizontal affine part of $P$ the projected function is affine.
+The integration includes a horizontal disk of radius one with time fibers
+of length at least one, so equivalence of norms on affine functions
+bounds its slope by $C_L\eta$ and its value for $|z|\le4L$ by $C_L\eta$.
+For $k=0$ only the value matters.
+
+Map $P$ to the projected vertical plane by
+$\Phi(z,t)=(z,t)(-\operatorname{proj}_{W^\perp}z,0)$.
+The horizontal projection is injective on the affine factor with constant
+Jacobian comparable to one. On each fiber $\Phi$ translates time.
+Thus $\Phi_\#(c m_P)$ is a constant times the required plane measure.
+On $P\cap B(0,4L)$ the displacement in group distance is at most
+$C_L\eta$. The inverse image of $B(0,L)$ also lies in $B(0,4L)$:
+the horizontal inverse has slope at most $1+C_L\eta$ and sends the
+projection of the point near zero back to that point's horizontal
+coordinate, so $|z|\le 3L$ there. Now use the displacement bound.
+Extend an intrinsic test by a Lipschitz extension, cut off in $B(0,2L)$
+without changing it on $G$, and compare its integral on $P$ with that of
+its pullback by $\Phi$. The error is $O_L(\eta)$, proving the claim.
+
+Apply \cite[Lemma 3.1]{Cao} in $\HH^d$ with ambient aperture $10L$.
+Here $k<d\le 2d-1$, and the support metric and lattice have not changed.
+The absorption leading to \cite[(3.12)]{Cao} fixes the ratio before
+the recovery of arbitrary apertures by going up finitely many levels.
+For \eqref{eq:alpha-cont}, if $q\in Q$ and
+$\sigma\ell(Q)<r\le\ell(Q)$ for the retained ratio $\sigma$, then
+$\alpha_L(q,r)\le\sigma^{-s-1}\alpha_{L+C_*}(p_Q,\ell(Q))$ by inclusion.
+The discrete sum of the squared $\beta$'s below a top is controlled by
+\eqref{eq:S}: integrate at $q\in Q$ over $2H\ell(Q)<r<4H\ell(Q)$
+and use containment and bounded overlap in scale.
+Sum first on finite truncations below the bounded number of cubes
+meeting $B(p,R)$ at scale comparable to $R$, then pass to the limit.
+For bounded $E$ start at scale comparable to $\min(R,D)$, using
+$\alpha_L\lesssim_L1$ for larger radii and
+$D^s(1+\log(R/D))\lesssim_s R^s$ when $R\ge D$.
+\end{proof}
+\section{From vertical approximation to singular integrals}\label{sec:converse}
+
+We first work in $\HH^n$, with product
+$(x,t)(y,u)=(x+y,t+u+\langle Jx,y\rangle/2)$, where $J$ is the standard
+orthogonal complex structure on $\R^{2n}$. Write $d(p,q)=\rho(q^{-1}p)$,
+$T=\partial_t$, and $H*\nu(p)=\int H(q^{-1}p)\dd\nu(q)$.
+A vertical plane $P=(a+V)\times\R$ carries the product measure
+$m_P=\mathcal H^k|_{a+V}\otimes dt$, with $\dim V=k$.
+Distance to $P$ equals horizontal Euclidean distance, since the free
+time coordinate absorbs the group translation.
+
+\begin{theorem}\label{thm:converse}
+Let $k$ be an integer with $0\le k<2n$, $s=k+2$, and let $\mu$ be $s$-ADR on $\HH^n$
+satisfying \eqref{eq:S} for vertical $k$-planes. For each admissible
+horizontally odd kernel $K$ of dimension $s$ in the sense of
+\cite[\S2.5]{HJ}, and also for $K=Q_s=T(t\rho^{-s})$, one has
+\[
+ \left\|\sup_{\eps>0}\left|
+ \int_{d(p,q)>\eps}K(q^{-1}p)f(q)\dd\mu(q)\right|\right\|_{L^2_p(\mu)}
+ \lesssim \|f\|_{L^2(\mu)}.
+\]
+The same holds in parabolic space $\R^d\times\R$ for $0\le k<d$.
+Constants depend only on dimension, regularity, the bound in
+\eqref{eq:S} and finitely many kernel seminorms.
+\end{theorem}
+
+For an admissible kernel, $K(-x,t)=-K(x,t)$ and
+$r^s K\circ\delta_r$ has uniformly bounded ordinary derivatives of every
+order on fixed compact annuli. This last description is equivalent to
+the differential estimates of \cite[(2.7)]{HJ}, since on bounded sets
+the horizontal fields together with $T$ and the coordinate fields are
+smooth bounded combinations of one another. We work with real components.
+We adapt Cao's proof for the Heisenberg Riesz kernel
+\cite[\S4]{Cao}. The main issue for general kernels is to cancel the
+linear response of a plane to a normal displacement at each scale.
+Homogeneity would allow a fixed signed radial cutoff. We instead take a
+difference of two dilates of a localized function.
+
+\subsection{Annular pieces with vanishing first variation}
+
+Write $r_i=2^{-i}$ and take a smooth dyadic partition
+$\sum_{i\in\Z}\phi_i=1$ off zero with
+$\phi_i=\phi(\rho/r_i)$, $\phi\in C^\infty_c((1/2,2))$. Define
+\[
+ {\mathcal D}_a H=H-a^{s-1}H\circ\delta_a,\qquad
+ J_H(b)=\int_{V\times\R} H(b+v,t)\dd v\dd t .
+\]
+For annular $H$, the profile $J_H$ depends on $V$, which we suppress.
+Writing $b_P(p)=\operatorname{proj}_{V^\perp}(x_p-a_0)$ for
+$P=(a_0+V)\times\R$, integration in time gives
+$H*m_P(p)=J_H(b_P(p))$. Since the homogeneous dimension of $V\times\R$
+is $s$, we have
+\begin{equation}\label{eq:cv-difference}
+ J_{{\mathcal D}_a H}(b)=J_H(b)-a^{-1}J_H(ab).
+\end{equation}
+Its derivative at zero vanishes, and so does its value if $H$ is
+horizontally odd. This includes $V=\{0\}$, with just time integration.
+
+Split an admissible kernel into its time-even part $A$ and time-odd
+part $B$. Under group inversion these are antisymmetric and symmetric,
+respectively. For $A$ put
+\[
+ G=\sum_{\ell\ge0}2^{\ell(s-1)} A\circ\delta_{2^\ell},
+ \qquad A_i={\mathcal D}_2(\phi_i G).
+\]
+After rescaling as for $A$, the $\ell$th term and each fixed derivative
+are $O(2^{-\ell})$ on a fixed annulus. Thus
+$\sum_i A_i={\mathcal D}_2G=A$ off zero.
+
+For $B$ take the time-even primitive
+\[
+ M(x,t)=-\int_{|t|}^\infty B(x,u)\dd u,\qquad TM=B.
+\]
+In the integral for $r^{s-2}M(\delta_r(x,t))$ on a fixed annulus,
+the rescaled integrand at large $u$ is bounded by
+$C|x|u^{-(s+1)/2}$, using horizontal oddness and the first spatial
+derivative. Spatial derivatives of order $m\ge1$ are bounded by
+$C_m u^{-(s+m)/2}$. All these bounds are integrable even for $s=2$.
+The bounded part of the integration path stays away from the origin.
+Near $t=0$, $x\ne0$, use $M(x,0)+\int_0^t B(x,u)\dd u$.
+Thus $r^{s-2}M\circ\delta_r$ has the required uniform smoothness.
+Inward dilations give the convergent expansion below.
+\[
+ F=\sum_{\ell\ge0}2^{-\ell(s-1)}M\circ\delta_{2^{-\ell}},
+ \qquad M_i={\mathcal D}_{1/2}(\phi_i F),\qquad B_i=T M_i .
+\]
+With the normalization for $M$ the same geometric bound holds.
+Consequently $\sum_i M_i=M$ and $\sum_i B_i=B$. The derivative acts
+on the whole piece, including the cutoff.
+
+For $Q_s$ use simply $M_i=\phi_i t\rho^{-s}$, so $\sum_i TM_i=Q_s$.
+Here $J_{M_i}$ vanishes identically by time oddness. In both primitive
+constructions $TM_i$ is symmetric under inversion.
+All pieces are supported where $r_i/4\le\rho\le4r_i$,
+with uniform smooth bounds after rescaling by $r_i$ and multiplying
+by $r_i^s$ for $A_i,TM_i$ and by $r_i^{s-2}$ for $M_i$.
+In particular \eqref{eq:cv-difference} and the second derivative
+bounds for the profiles imply
+\begin{equation}\label{eq:cv-profile}
+ \begin{aligned}
+ |J_{A_i}(b)|&\lesssim |b|/r_i,&
+ |\nabla J_{A_i}(b)|&\lesssim |b|/r_i^2,\\
+ |M_i*m_P(p)|&\lesssim d(p,P)^2,& T(M_i*m_P)&=0 .
+ \end{aligned}
+\end{equation}
+The derivative bounds used here are uniform in $V$ by the volume
+bound for a plane intersecting a ball.
+
+\subsection{Plane comparisons and the local test}
+
+We prove the Heisenberg assertion. Fix $B_0=B(p_0,R)$ centered on
+$E=\supp\mu$ and a finite interval $I$ of indices with $r_i\le R$.
+For $K_i=A_i$ or $TM_i$ the local test we need is
+\begin{equation}\label{eq:cv-test}
+ \int_{B_0}\left|\sum_{i\in I}K_i*\mu\right|\dd\mu\lesssim \mu(B_0).
+\end{equation}
+Fix a large numerical aperture $L$, say $10^4$. If $D=\diam E<\infty$,
+discard scales $r_i\ge D/(10L)$. Only boundedly many of them can
+contribute, since $r_i\le4D$ is necessary, and each absolute integral
+in the convolution is bounded by upper growth. We may now take
+$R\le2D$ by reducing larger radii to $2D$, so $\mu(B_0)\asymp R^s$.
+
+At each retained scale use the family $\mathcal U_i$ of balls $U$ of
+radius $r_i$ about a maximal $r_i$-separated net of $E$. Fixed dilates
+have bounded overlap. Let $\theta_U$ be smooth functions supported in
+$2U$, summing to one near $E$, with uniformly bounded derivatives
+in coordinates $u\mapsto x\delta_{r_i}u$ at the center $x$ of $U$.
+Indeed, start with bumps equal to one on $\tfrac32 U$ and multiply
+by a smooth function of their sum agreeing with its reciprocal above
+one. These derivative bounds also hold based at any point within a
+fixed multiple of $r_i$, by the group law.
+
+We record the geometric inputs of \cite[Lemma 3.1 and
+(4.3)--(4.4)]{Cao}. Set $a_i(p)=\alpha_L(p,r_i)+\beta_\mu(p,Lr_i)$
+in $\HH^n$. Then $\sum_{i\in I}\int_{C B_0}a_i^2\dd\mu\lesssim_C R^s$
+for each fixed $C$. For $U\in\mathcal U_i$ choose $y_U\in U\cap E$
+with $a_U^2:=a_i(y_U)^2\le 2\fint_U a_i^2\dd\mu$.
+The best fit $P_U=(a+V_U)\times\R$ for the beta number there
+admits a density $c_U\asymp1$ such that
+\begin{equation}\label{eq:cv-fit}
+ \int_{100U}d(p,P_U)^2\dd\mu(p)\lesssim r_i^{s+2}a_U^2,\qquad
+ \left|\int g\dd(\mu-c_U m_{P_U})\right|
+ \lesssim r_i^{s+1} a_U\Lip(g)
+\end{equation}
+for $\supp g\subset 100U$. For $U,W$ at equal or adjacent levels
+with centers within $30r_i$, the differences of their direction
+projections, densities and normalized residuals $b_{P_U}(p)/r_i$,
+$b_{P_W}(p)/r_i$ on $30U$ are $O(a_U+a_W)$.
+This is the comparison following \cite[(4.4)]{Cao}, from the
+common-ball covariance estimate there and testing the densities
+with a common tent. When $k=0$ the horizontal fits are means, so
+the residual comparison follows directly from Cauchy--Schwarz.
+
+For $p\in E$ take the first $U\in\mathcal U_i$ containing $p$ in a
+fixed enumeration and put
+\[
+ b_i(p)=a_U+r_i^{-1}d(p,P_U),\qquad
+ N_i^2=\int_{30 B_0} b_i^2\dd\mu+
+ \sum_{U\in\mathcal U_i:\,2U\cap 2B_0\ne\varnothing}r_i^s a_U^2 .
+\]
+By \eqref{eq:cv-fit}, the choice of $y_U$ and bounded overlap,
+$\sum_{i\in I}N_i^2\lesssim R^s$.
+
+\subsection{The symmetric pieces}
+
+Let $F_i=M_i*\mu$, $F_{U,i}=M_i*m_{P_U}$.
+On $B_0\cap E$, $TF_i$ is the sum over $2U$ meeting $B_0$ of
+\[
+ H_U+c_U(T\theta_U)F_{U,i},\qquad
+ H_U=T\big[\theta_U(F_i-c_U F_{U,i})\big].
+\]
+This uses the partition on a neighborhood and $TF_{U,i}=0$.
+The second terms have total $L^1(\mu)$ norm, summed also over $i$,
+bounded by $C\sum_i N_i^2$ by \eqref{eq:cv-profile} and
+\eqref{eq:cv-fit}. For $Q_s$ each such term is zero.
+
+In coordinates at scale $r_i$ on $3U$, the function
+$r_i^{-2}(F_i-c_U F_{U,i})$ has $C^2$ norm $O(a_U)$.
+Indeed each rescaled kernel derivative in this comparison is
+supported in $100U$ in its input variable with Lipschitz constant
+$O(r_i^{-s-1})$, by smoothness and the group law. Apply
+\eqref{eq:cv-fit}. Thus
+$\|H_U\|_\infty+r_i\Lip(H_U)\lesssim a_U$.
+Here and below, on bounded coordinate sets Euclidean differences
+are controlled by the group distance, directly from its formula.
+Time integration of the compactly supported derivative gives
+$\int H_U\dd m_{P_U}=0$. Hence a second use of \eqref{eq:cv-fit} gives
+\[
+ e_U=\int H_U\dd\mu,\qquad |e_U|\lesssim r_i^s a_U^2 .
+\]
+Take a nonnegative bump $\zeta_U$ supported in $2U$ of $\mu$-integral
+one with $\|\zeta_U\|_\infty+r_i\Lip(\zeta_U)\lesssim r_i^{-s}$,
+by normalizing a cutoff equal to one on $U$.
+The terms $e_U\zeta_U$ have summable $L^1$ cost $O(R^s)$.
+
+The remaining terms $H_U-e_U\zeta_U$ have mean zero and the same
+bounds as $H_U$ since $a_U\lesssim1$. Their sum has squared $L^2$
+norm $\lesssim\sum_{i\in I}N_i^2$ by \cite[Lemma 4.13]{Cao}.
+Indeed, divide each nonzero term by $r_i^{s/2}a_U$. For two levels
+of radius ratio $\lambda\le1$, cancellation of the smaller bump
+and Lipschitz control of the larger give an inner product
+$O(\lambda^{1+s/2})$ on intersecting supports. The two overlap
+counts are $O(1)$ and $O(\lambda^{-s})$ by regularity.
+Schur's test gives a block norm $O(\lambda)$, summable over level
+differences. Cauchy--Schwarz on $B_0$ now gives \eqref{eq:cv-test}.
+
+\subsection{The antisymmetric pieces}
+
+Write $f_i=A_i*\mu$. For $p,p'\in E$ with $d(p,p')\le 8 r_i$ we have
+\begin{equation}\label{eq:cv-osc}
+ |f_i(p)|\lesssim b_i(p),\qquad
+ |f_i(p)-f_i(p')|\lesssim
+ \frac{d(p,p')}{r_i}\big(b_i(p)+b_i(p')\big).
+\end{equation}
+Indeed, use the fit for the selected ball $U$ at $p$.
+The kernel at $p$ and its difference with the kernel at $p'$ have
+input Lipschitz constants $O(r_i^{-s-1})$ and
+$O(r_i^{-s-2}d(p,p'))$ by rescaled first and mixed derivatives.
+Apply \eqref{eq:cv-fit} and then \eqref{eq:cv-profile}, comparing
+the distance at $p'$ to its own fit by the residual estimate.
+
+We detail the cancellation estimate for a finer scale, adapting
+\cite[(4.10)]{Cao} also to the time axis. Let $j\ge h$ in $I$,
+$U\in\mathcal U_h$, and let $g$ be a smooth function supported in
+$2U$ with rescaled $C^2$ norm at most one. Then
+\begin{equation}\label{eq:cv-fine}
+ \left|\int g f_j\dd\mu\right|\lesssim
+ \frac{r_j}{r_h}\left(r_h^s a_U+
+ \sum_{\ell=h}^j\int_{8U} b_\ell\dd\mu\right).
+\end{equation}
+By antisymmetry twice the integral equals
+\[
+ \iint [g(p)-g(q)]A_j(q^{-1}p)\dd\mu(q)\dd\mu(p).
+\]
+Set $\lambda=r_j/r_h$. Only $p\in8U$ contributes. For fixed $p$,
+replace the inner measure by the fit of its selected ball $W$ at
+level $j$, then shift this plane parallel to itself through $p$.
+The combined error is $O(\lambda b_j(p))$. In fact, in coordinates
+$q=p\delta_{r_j}u$, the integrand multiplied by $r_j^s$ has
+$C^1$ norm $O(\lambda)$ on a fixed compact set. This gives the
+first change by \eqref{eq:cv-fit}. The second is a translation of
+the horizontal plane by $d(p,P_W)/r_j$ in these coordinates, leaving
+the free central variable unchanged. For shifts exceeding one the
+size estimate suffices.
+
+The resulting integral is $c_W L_{V_W}(p)$, where
+\[
+ L_V(p)=\int_{V\times\R}[g(p)-g(pu)] A_j(u^{-1})\dd m_{V\times\R}(u).
+\]
+When $k=0$ this vanishes identically by horizontal oddness and
+\eqref{eq:cv-fine} follows already. In general
+\[
+ |L_V|\lesssim\lambda,\qquad
+ |L_V-L_{V'}|\lesssim\lambda
+ \|\operatorname{proj}_V-\operatorname{proj}_{V'}\|,\qquad
+ \Lip(L_V)\lesssim\lambda/r_h .
+\]
+For the middle bound use the same $C^1$ estimate and rotate $V$
+onto $V'$ in their principal two-planes, keeping time fixed.
+For the last, in coordinates at scale $r_h$ about the center of $U$,
+right multiplication by $\delta_{1/r_h}u$ differs from the identity
+by $O(\lambda)$ in $C^1$ on the relevant bounded set. Apply the
+$C^2$ estimate for $g$.
+
+Replace $c_W,V_W$ by $c_U,V_U$, through the selected balls at $p$
+at intervening levels and a final comparison at level $h$. The cost
+is $O(\lambda(a_U+\sum_{\ell=h}^j b_\ell(p)))$ by the adjacent
+fit estimates. Since $L_{V_U}$ is supported in $8U$, the outer
+measure can now be replaced by $c_U m_{P_U}$ at cost
+$O(\lambda r_h^s a_U)$. Its integral is zero, as right translation
+by $u\in V_U\times\R$ preserves $P_U$ and its measure.
+This proves \eqref{eq:cv-fine}.
+
+Take $0\le\chi\le1$ smooth, equal to one on $B_0$, supported in
+$2B_0$ and with bounded $C^2$ norm at scale $R$. For $i<j$ in $I$
+put $h=\lfloor(i+j)/2\rfloor$, and on $E$ write
+$\chi=\sum_{U\in\mathcal U_h}\chi\theta_U$.
+Use only balls with $2U$ meeting $2B_0$. Let
+$v_U=\fint_{2U} f_i\dd\mu$. By \eqref{eq:cv-osc} and overlap,
+\[
+ \sum_U\int_{2U}|f_i-v_U|^2\dd\mu\lesssim(r_h/r_i)^2N_i^2,
+ \qquad \sum_U r_h^s |v_U|^2\lesssim N_i^2 .
+\]
+In the integral against $\chi\theta_U f_j$ use Cauchy--Schwarz for
+$f_i-v_U$ and \eqref{eq:cv-fine} for $v_U$, followed by
+Cauchy--Schwarz in $U$. Since the $8U$ have bounded overlap inside
+$30B_0$, this gives
+\[
+ \left|\int\chi f_i f_j\dd\mu\right|\lesssim
+ (r_h/r_i)N_i N_j+(r_j/r_h)N_i\sum_{\ell=h}^j N_\ell .
+\]
+For fixed gap $m=j-i$ the sum over $i$ is bounded by
+$C(1+m)2^{-m/2}\sum_i N_i^2$. The diagonal follows from
+\eqref{eq:cv-osc}. Summing proves
+$\int_{B_0}|\sum_{i\in I}f_i|^2\dd\mu\lesssim R^s$,
+hence \eqref{eq:cv-test}.
+
+\subsection{Maximal bounds and restriction}
+
+For either type of piece let $S_I$ be the operator of any finite
+interval sum. It is bounded a priori by Schur's test. Its standard
+kernel constants are uniform in $I$ by annular overlap and the
+rescaled derivative estimates in both variables. In particular
+the size bound is $C d(p,q)^{-s}$ and changing one variable by
+distance $\delta\le d(p,q)/2$ adds a factor $C\delta/d(p,q)$
+in the difference bound. The transpose equals $\pm S_I$.
+For every ball $B_0$ centered on $E$,
+\[
+ \int_{B_0}|S_I1_{2B_0}|\dd\mu\lesssim\mu(B_0).
+\]
+Indeed, \eqref{eq:cv-test} treats the scales $r_i\le R/4$,
+and scales $r_i>16R$ vanish on $B_0\times 2B_0$. The bounded number
+in between are controlled by size. On $B_0$ the oscillation of
+$S_I1_{E\setminus 2B_0}$ is uniformly bounded by summing the
+difference estimate over doubling annuli. Thus $S_I1$ and its transpose
+counterpart have bounded BMO seminorms. For $u$ supported in $B_0$
+with $\|u\|_\infty\le1$ and $|u(p)-u(q)|\le(d(p,q)/R)^\gamma$,
+$0<\gamma<1$, we have for $p\in B_0$
+\[
+ |S_Iu(p)-u(p)S_I1_{2B_0}(p)|
+ \lesssim R^{-\gamma}\int_{2B_0}d(p,q)^{\gamma-s}\dd\mu(q)
+ \lesssim_\gamma 1 .
+\]
+Pairing with a second such bump gives weak boundedness.
+Take $\gamma$ below the wavelet regularity. The quantitative bounds
+in the proof of the metric $T(1)$ theorem \cite[Theorem 12.3]{AH}
+give $\|S_I\|_{2\to2}\lesssim1$ uniformly in $I$, since the kernel,
+weak boundedness and BMO constants above are uniform.
+Here $E$ is doubling and the kernel bounds hold with
+inverse ball volume in place of $d(p,q)^{-s}$. For bounded $E$ the
+finite-measure argument in \cite[pp.~28--29]{AH} includes the constant
+function. Testing on a ball containing $E$ controls the mean, and
+John--Nirenberg controls the normalized $L^2$ oscillation.
+
+Sharp annular truncations differ from the sum over
+$\eps\le r_i\le M$ only on bands of bounded ratio about $\eps$ and
+$M$. The error has uniformly bounded Schur norm by upper growth.
+A weak operator subsequential limit $S_\infty$ as $\eps\downarrow0$, $M\uparrow
+\infty$ is therefore bounded on $L^2(\mu)$ and has the original
+kernel off the diagonal, by testing functions with separated bounded
+supports. Apply \cite[Corollary 1.1(i)]{HLYY} with exponent two to
+this operator. The metric space is separable and geometrically
+doubling, $\mu$ has no atoms, and $Cr^s$ is an upper doubling
+dominating function. To see the exponent choice in this application,
+interpolate the weak $(1,1)$ and strong $(2,2)$ bounds in
+\cite[Theorem 1.1(i),(iii)]{HLYY} to obtain strong $(q,q)$ for
+$1<q<2$, then use \cite[Remark 3.1]{HLYY}. In the
+local term of their (3.5), H\"older's inequality and the $L^q$ bound
+control the average on a ball $B$ of $|S_\infty(f\mathbf1_{5B})|$ by
+$C(\fint_{5B}|f|^q\dd\mu)^{1/q}$, using doubling. The resulting
+maximal function of $|f|^q$ is bounded in $L^{2/q}$ since $2/q>1$.
+This gives the maximal estimate.
+
+Finally embed parabolic space as $(x,0,t)$ in $\HH^d$. The embedding
+is an isometric homomorphism and its vertical planes are competitors
+in the ambient infimum, so \eqref{eq:S} persists. The scalar kernel
+restricts directly. For a parabolic admissible kernel $K$, take
+\[
+ \widetilde K(x,y,t)=
+ K(x,t)\,\psi\!\left(\frac{|y|^2}{\rho(x,t)^2}\right)
+\]
+with $\psi$ smooth, compactly supported and equal to one near zero.
+Set this equal to zero where $(x,t)=0$ and $y\ne0$.
+The two radii are comparable on its support, so the rescaled
+derivative estimates hold. The extension is horizontally odd and
+recovers each truncation on the subgroup. This proves
+Theorem~\ref{thm:converse}.
+\section{Time spread and flat subballs}\label{sec:seeds}
+
+We use two properties at every $p\in E$, $0<R<D$, with constants
+$b$ and $c_\eps$ independent of the ball.
+The first is uniform time spread, with some $b>0$:
+\begin{equation}\tag{T}\label{eq:T}
+ \exists u,v\in E\cap B(p,R)\quad |t_u-t_v|\ge bR^2 .
+\end{equation}
+The second, when $s=k+2$, asks that for every $\eps>0$ there exist
+$c_\eps>0$ such that in each ball we can find $y\in E$, a radius $r$
+and a vertical $k$-plane $P$ with
+\begin{equation}\tag{F}\label{eq:F}
+ B(y,2r)\subset B(p,R),\qquad r\ge c_\eps R,\qquad
+ \sup_{q\in E\cap B(y,r)}d(q,P)<\eps r .
+\end{equation}
+
+\begin{proposition}\label{prop:seeds}
+Suppose $A_s$ is bounded. Assume any one of the following:
+\begin{enumerate}[label=(\alph*)]
+ \item $Q_s$ is bounded,
+ \item \eqref{eq:P} holds,
+ \item $s=k+2$, $k\in\{0,\ldots,d-1\}$, $s\ge d$, and HSDC holds.
+\end{enumerate}
+Then $s=k+2$ with an integer $0\le k<d$, and \eqref{eq:T} and
+\eqref{eq:F} hold quantitatively.
+\end{proposition}
+
+\subsection{Limits and the scalar obstruction}
+We use weak convergence on compactly supported continuous functions.
+Translate a support point $p$ to zero, apply $\delta_{1/r}$ and multiply
+the pushed measure by $r^{-s}$, denoting the result by $\mu_{p,r}$.
+All hypotheses in the proposition are scale invariant. In sequences with
+uniform data, centered at zero and of diameters at least one, local mass
+bounds give a weakly convergent subsequence. Every point of the limit
+support is approached by support points, and every limit of support points
+belongs to the limit support by the lower bound. The ADR inequalities with
+the original constants pass at radii below the lower limit of the diameters,
+by applying the open and closed set bounds at slightly perturbed radii.
+In particular tangents, taken at scales tending to zero in a fixed
+regular measure, are globally regular with unbounded support.
+
+The bounds \eqref{eq:bound} pass to limits. For fixed annuli replace the
+indicator by continuous radial cutoffs obtained by averaging annuli with
+both endpoints moved slightly inward. Pass against two compactly supported
+continuous tests by product convergence. Then let the perturbations decrease
+to zero and use density. This also proves the assertion with group
+differences on $\HH^n$. Property \eqref{eq:P} passes at interior radii:
+for the approximating centers and a slightly smaller radius the projected
+compact sets are eventually in every open neighborhood of the projected
+limiting closed ball intersected with the limiting support. Use outer
+regularity and increase the radius. The same support argument preserves
+time spread, with a smaller constant if needed.
+
+\begin{lemma}\label{lem:product}
+Let $s>0$ and let a positive Radon measure satisfy \eqref{eq:bound} for $Q_s$ and the
+$s$-ADR bounds at all sufficiently small radii for support centers in
+a neighborhood of a given support point. In parabolic space the support
+cannot lie locally at this point in a single time slice.
+Nor can the measure agree there locally with a product of spatial
+$j$-volume and a time measure if $j\le s<j+2$.
+In $\HH^n$, under the same local regularity and scalar bound with
+kernel evaluated at $q^{-1}p$, the measure cannot agree near that
+point with any measure of the form
+\[
+ (L_g)_\#\big((\mathcal H^j|_V)\otimes\lambda\big),\qquad
+ L_g(u)=gu,\quad V\subset\R^{2n}\ \text{isotropic},\quad
+ \dim V=j,\quad j\le s<j+2 .
+\]
+Here $\lambda$ is a positive Radon measure on the time line. The product
+is taken \emph{before} left translation, which can shear the time variable.
+\end{lemma}
+\begin{proof}
+In one time slice $Q_s=\rho^{-s}$. On a ball in this patch test with
+the indicator of that ball, on its concentric half, with upper cutoff
+larger than its diameter. The integral grows at least logarithmically as
+the lower cutoff tends to zero: subtract the upper bound on a ball of
+relative radius $\tau$ from the lower bound on the larger ball, choosing
+$\tau$ so that $C_0\tau^s<C_0^{-1}/2$. Each such annulus gives a
+positive constant.
+
+On an isotropic subgroup the group law is addition, and left translation
+preserves group differences. Consider a bounded open box strictly inside
+the product patch, centered at a support point, with spatial factor a
+$j$-disk. Write the measure there as $\dd z\dd\lambda(u)$.
+By bounding balls between two product boxes, on a smaller box
+\[
+ \lambda([u-h,u+h])\asymp h^\gamma,\qquad
+ \gamma=(s-j)/2,\quad u\in\supp\lambda,\quad 0<h<h_0 .
+\]
+For $\gamma=0$ every such point is an atom of mass bounded below.
+On a yet smaller patch there is a single time, already excluded.
+For $0<\gamma<1$, scaling and differentiation for $t\ne0$ give
+\[
+ \int_{\R^j}Q_s(z,t)\dd z
+ =\partial_t\!\int_{\R^j}t(|z|^4+16t^2)^{-s/4}\dd z
+ =c_{j,s}(1-\gamma)|t|^{-\gamma},\qquad c_{j,s}>0 .
+\]
+The tail is integrable since $j<s$. Test with the box indicator at
+points of the smaller box, using upper cutoff beyond the box diameter
+and lower cutoff $a$. For time differences $|t|>a^2$ the lower cutoff
+does nothing. Replacing the spatial disk by all of $\R^j$ costs a bounded
+error because the evaluation points stay away from the spatial boundary.
+The positive expression integrated for $a^2<|t|<h_0$ grows at least
+logarithmically by the same annulus argument in time, reducing $h_0$ to
+stay inside the box. For $|t|\le a^2$ the truncated absolute spatial
+integral is at most $C a^{j-s}$, by splitting at $|z|=2a$. Its time
+integral is bounded by $C a^{j-s+2\gamma}=C$. Thus the output diverges
+uniformly on a fixed set of positive measure, contradicting \eqref{eq:bound}.
+\end{proof}
+
+\subsection{What the packing hypothesis excludes}
+Here the uniform data include a fixed numerical ADR constant $C_0$
+used also for the competing measures in HSDC.
+Under HSDC a sequence of normalized rescalings with uniform data and
+diameters tending to infinity cannot converge to a global product
+$m_V\otimes\lambda$ of spatial volume on a plane of dimension $k+1$
+or $k+2$ and a time measure. Here $m_V$ denotes spatial volume only.
+Indeed, the limit has the original regularity bounds. At centers in
+$B(0,1)$ and scales $h\le r\le1$ for fixed $h>0$ the discrepancies from
+this single competitor tend uniformly to zero, by compactness of the
+family of Lipschitz tests on $\overline B(0,4)$ and the bound
+$r^{-s-1}\le h^{-s-1}$. The packing bound would be at least a constant
+times $\log(1/h)$, for every $h$.
+
+This exclusion also applies after finitely many successive tangent
+operations on a weak limit. At each step fix the small radius first,
+approximate the center by support points in the preceding sequence and
+use continuity of fixed rescaling. A diagonal choice on a countable dense
+set of tests realizes the final tangent as a single limit of rescalings of
+the original sequence with relative scales tending to zero.
+
+We now prove \eqref{eq:T}. Condition \eqref{eq:P} gives it immediately.
+Under (a) or (c), failure of a uniform constant gives unit balls centered
+at zero in a rescaled sequence whose time oscillation tends to zero.
+The limit is locally supported in time zero, impossible under (a) by
+Lemma~\ref{lem:product}. Under (c) this is impossible for $s>d$ by
+covering a bounded spatial disk by $O(r^{-d})$ balls of radius $r$.
+For $s=d$, upper growth gives an absolutely continuous measure on the
+spatial disk, with bounded density. At a Lebesgue point with positive
+density a tangent is spatial Lebesgue measure times a point mass in
+time, up to a constant. This contradicts the preceding exclusion for
+$m=k+2$.
+
+\subsection{Reflectionless limits}
+For clarity we give the descent argument, adapting \cite[\S5.3]{Cao},
+which follows the reflectionless measure method of Jaye and Nazarov.
+Antisymmetry gives a weak operator limit $T_\mu$ of the annular
+operators for $A_s$ as the endpoints tend to zero and infinity. Indeed
+on compactly supported Lipschitz inputs and tests the antisymmetrized
+pairing gains one power of distance, and uniform boundedness gives
+the extension. For a compactly supported Lipschitz $g$ of zero
+$\mu$-mean supported in $B(a,r)$ put
+\begin{equation}\label{eq:pair}
+ \Lambda_\mu(g)=\lim_{U\to\infty}\langle T_\mu{\bf1}_{B(0,U)},g\rangle,
+ \quad
+ |\Lambda_\mu(g)-\langle T_\mu{\bf1}_{B'},g\rangle|
+ \lesssim (r/R)\|g\|_1 ,
+\end{equation}
+where $B'$ is any bounded Borel set containing $B(a,R)$, $R\ge2r$.
+Subtract $A_s(a-q)$ in the tail and sum the smoothness estimate
+$Cr\,d(a,q)^{-s-1}$ in annuli. We call a measure reflectionless when
+all these pairings vanish.
+
+The pairings are continuous under the above limits for uniformly
+Lipschitz tests of common compact support converging uniformly and
+of mean zero for their respective measures. In fact truncate first at
+a large ball with boundary null for the limit, and antisymmetrize on
+its square. Distances below $h$ contribute $O(h)$ by growth and the
+Lipschitz bound, while off the diagonal a continuous cutoff gives
+convergence. A fixed test of mean zero for the limit is corrected for the
+approximants by subtracting a multiple tending to zero of a fixed
+Lipschitz bump of positive limiting integral. Therefore reflectionlessness
+passes to weak limits and, by homogeneity, to every tangent.
+
+Start with a weak limit $\mu_\infty$ of a sequence as above.
+Take a differentiation point $a\in B(0,1/4)$ in its support for
+$f=T_{\mu_\infty}{\bf1}_{B(0,1)}$. Every tangent there is reflectionless.
+Indeed for the corrected tests supported in $B(0,M)$ at scales $r_i\to0$,
+rescaling \eqref{eq:pair} with input the original unit ball and subtracting
+$f(a)$ bounds the pairings by a constant times
+\[
+ r_i^{-s}\int_{B(a,Mr_i)}|f-f(a)|\dd\mu_\infty+M r_i\longrightarrow0 .
+\]
+
+Let $\nu$ be a globally ADR reflectionless tangent with zero in its
+support, contained in $\{h\ge0\}$ for $h(p)=e\cdot x_p$, $|e|=1$.
+Take the tent $(1-\rho/r)_+$ normalized to have $\nu$-integral one,
+called $\phi_r$. Its Lipschitz constant is $O(r^{-s-1})$. If $U>2r$,
+\[
+ \left|\langle e\cdot T_\nu{\bf1}_{B(0,U)},\phi_r\rangle
+   +\int_{2r\le\rho(q)<U}h(q)J_s(q)\dd\nu(q)\right|\lesssim1 .
+\]
+On $B(0,2r)^2$ antisymmetrization costs at most
+$C r^{-s-1} r\nu(B(0,2r))$. Outside, moving the evaluation point
+to zero costs $O(1)$ by the smoothness bound. Subtract the estimate at
+radius one and use $\Lambda_\nu(\phi_r-\phi_1)=0$. Positivity implies
+$\int_{0<\rho<2}hJ_s\dd\nu<\infty$. On every fixed compact annulus
+the integrals for the rescalings at zero thus tend to zero by homogeneity.
+Every further tangent there is supported on
+$\{h=0\}\cup\{t=0\}$. A support point outside the wall would have a
+neighborhood in time zero, contradicting \eqref{eq:T}. Hence the entire
+support is in the wall.
+
+\subsection{Descent and return to the initial ball}
+Suppose the current tangent has support $F\subset V\times\R$, starting
+with $V=\R^d$. If a Euclidean exterior ball in this subspace touches
+$F$ with a nonzero spatial normal, the first-order term of its defining
+quadratic under parabolic dilation at the contact is spatial and linear.
+A tangent is in the corresponding half-space. The wall argument gives
+a further tangent with one fewer spatial direction. If there is no such
+contact, squared Euclidean distance to $F$ has derivative zero almost
+everywhere along each spatial line: at a point outside $F$ use any
+nearest point as competitor in both directions, since their displacement
+is purely temporal. The same comparison works on $F$. Local Lipschitz
+continuity then makes distance constant along the line. Thus after
+finitely many steps we have support $V\times F_0$ for a closed time set
+$F_0$.
+
+Write $j=\dim V$. The dimension bounds are $j\le s\le j+2$ by inclusion
+and ADR. We may take one more tangent that is a product measure.
+Indeed metric Hausdorff $s$-measure $\sigma$ on this support is comparable
+to the current measure $\nu$ by the ball estimates and the disjoint ball
+covering lemma. It is invariant under translations in $V$. At a
+differentiation point of $f=\dd\nu/\dd\sigma$ with positive finite value,
+the rescalings of $\nu$ differ from those of $f(p)\sigma$ by vanishing
+total variation on each fixed ball. Their limit is translation invariant
+in $V$, hence a product by uniqueness of Lebesgue measure on $V$
+(applied to bounded time windows). It retains the original ADR bounds.
+
+Under (a), Lemma~\ref{lem:product} now forces $s=j+2$. Under (b) the
+product support contains a spatial disk times a time set of positive
+length, so $s=j+2$ by product volume growth. Under (c) the only
+alternatives to $j=k$ are precisely the two excluded product dimensions.
+
+To finish Proposition~\ref{prop:seeds}, apply this argument to a constant
+sequence after normalization to obtain integrality. If \eqref{eq:F}
+fails uniformly, start instead with rescaled unit balls for which the
+conclusion fails at a fixed $\eps$ for every $r\ge1/i$ in the $i$th ball.
+The final tangent is supported in a vertical $k$-plane. At the origin
+on its closed unit ball the deviation is zero. Pull this strict bound
+back through the finite sequence of tangents: at each stage choose
+one sufficiently small fixed rescaling and an approximating support
+center. Convergence of supports gives the strict $\eps r$ bound on the
+closed ball, using compactness to exclude violating points. Choose scales
+small enough that the doubled ball pulled back into $\mu_\infty$ is
+strictly inside $B(0,1)$, possible since the first center lies in
+$B(0,1/4)$. This gives a fixed positive radius for all sufficiently large
+$i$ by the same compactness argument. This contradiction proves the
+proposition.
+\section{From flat subballs to the square estimate}\label{sec:propagation}
+
+\begin{theorem}\label{thm:propagation}
+Let $\mu$ be parabolic $s$-ADR, $s=k+2$, $0\le k\le d-1$ an integer.
+Suppose \eqref{eq:T} and \eqref{eq:F} hold and the annular truncations of
+$A_s(x,t)=xJ_s(x,t)$ are uniformly bounded on $L^2(\mu)$. Then
+$\mu$ satisfies \eqref{eq:S}, quantitatively.
+\end{theorem}
+
+We follow the energy tests, rescaling of heights and stopping argument of
+\cite[Sections 5--6]{Cao}. Here the energy degenerates at equal times.
+Time spread restores control of oscillations, and the equation on a limiting
+plane is elliptic even on the time axis. This gives a common proof for all $k$.
+
+Write $J(p,q)=J_s(p-q)$ and
+\[
+ \mathcal E_U(f)=\tfrac12\iint_{U^2}|f(p)-f(q)|^2 J(p,q)\dd\mu(p)\dd\mu(q),
+ \qquad \mathcal E=\mathcal E_E .
+\]
+We use $J(p,q)\lesssim \rho(p-q)^{-s-1}$ and
+\[
+ |J(p,q)-J(0,q)|\lesssim \rho(p)\rho(q)^{-s-2}
+ \quad(2\rho(p)\le \rho(q),\ q\ne0),
+\]
+by smoothness on the unit annulus and homogeneity.
+
+\subsection{Testing with finite energy}
+
+Under the ADR and \eqref{eq:T} hypotheses, for $B=B(z,r)$ centered on
+$E$, $r<D$, and $f\in L^2(B,\mu)$, we claim
+\begin{equation}\label{eq:propPoincare}
+ \int_B |f-f_B|^2\dd\mu \lesssim r\mathcal E_B(f),
+ \qquad f_B=\fint_B f\dd\mu .
+\end{equation}
+Choose $z_1,z_2\in E\cap \tfrac12 B$ separated in time by at least
+$8a r^2$, with $a>0$ fixed by \eqref{eq:T}. For $p,q\in B$ with
+$|t_p-t_q|\ge a r^2$, the Gaussian gives $J(p,q)\gtrsim_a r^{-s-1}$.
+Otherwise one of $z_1,z_2$ differs in time from both by at least $2a r^2$.
+A ball about that point of radius $c_a r$ lies in $B$ and retains separation
+$a r^2$ from both. Averaging through $w$ in this ball of mass $\gtrsim_a r^s$ gives
+\[
+ |f(p)-f(q)|^2 \lesssim_a r\int_B
+ \big(|f(p)-f(w)|^2J(p,w)+|f(q)-f(w)|^2J(q,w)\big)\dd\mu(w).
+\]
+Integrate the two cases over $B^2$ and divide by $2\mu(B)$.
+
+Use the lattice of Lemma~\ref{lem:alpha}, with scale ratio $\sigma\le 1/2$,
+centers $p_Q$, lengths $\ell(Q)$, and
+$B(p_Q,c_*\ell(Q))\cap E\subset Q\subset B(p_Q,C_*\ell(Q))$.
+We include equality in descent. Write
+$\beta_Q=\beta_\mu(p_Q,H\ell(Q))$ for the fixed enlargement $H>10(1+C_*)$,
+and $\alpha_L(Q)=\alpha_L(p_Q,\ell(Q))$. For $L>1$ set
+\[
+ \Theta_L(Q)=\mu(Q)^{-1/2}\sup_g|\Lambda_\mu(g)| ,
+\]
+where $g$ is scalar Lipschitz, supported in $B_Q^L=B(p_Q,L\ell(Q))$,
+of zero $\mu$-mean, and $\|g\|_2^2+\ell(Q)\mathcal E(g)\le1$. Then
+\begin{equation}\label{eq:propBessel}
+ \sum_{Q\subset S}\Theta_L(Q)^2\mu(Q)\lesssim_L\mu(S).
+\end{equation}
+Indeed choose one test per cube in a finite family.
+At two fixed levels $\ell(P)=u\ell(Q)$, $u\le1$, with $L\ell(P)<D$,
+cancellation and \eqref{eq:propPoincare} give
+\[
+ \sum_P|\langle g_Q,g_P\rangle|^2
+ \lesssim_L u\ell(Q)\sum_P\mathcal E_{B_P^L}(g_Q)\lesssim_L u
+\]
+by bounded overlap.
+For each $P$ only $O_L(1)$ coarser balls at the chosen level meet $B_P^L$.
+Cauchy--Schwarz in these entries gives block norm $O_L(\sqrt u)$ on $\ell^2$.
+Summing in the difference of generations bounds the Gram matrix, hence
+$\sum_Q|\langle f,g_Q\rangle|^2\lesssim_L\|f\|_2^2$.
+Any levels with $L\ell(Q)\ge D$ are bounded in number and obey the same
+estimate separately by overlap.
+Apply this to each component of the transform of $\mathbf1_{B(p_S,C_L\ell(S))}$.
+For $C_L$ large, \eqref{eq:pair} bounds the error per test by
+$O_L(\mu(Q)^{1/2}\ell(Q)/\ell(S))$. The squared errors sum geometrically.
+Taking independent suprema gives \eqref{eq:propBessel}.
+
+\subsection{Rigidity on the limiting plane}
+
+The role of the next lemma is that of the Euclidean affine rigidity
+lemma \cite[Lemma 5.2]{OpenAI}. Here we use the heat multiplier.
+Identify a vertical linear $k$-plane $W$ with $\R^k\times\R$ and write $dp$ for
+Lebesgue measure there. Put
+\[
+ \mathcal L\psi(p)=\tfrac12\int_W
+ (2\psi(p)-\psi(p+w)-\psi(p-w))J_s(w)\dd w .
+\]
+\begin{lemma}\label{lem:propFourier}
+Let $0<\gamma<1$ and $\|v\|_{L^2(W\cap B(0,R))}\lesssim R^{s/2+1+\gamma}$
+for $R\ge1$. If $\int_W v\mathcal L\psi\dd p=0$ for all
+$\psi\in C_c^\infty(W)$ of integral zero, then $v$ agrees almost everywhere
+with a spatial affine function independent of time.
+\end{lemma}
+\begin{proof}
+For mean-zero Schwartz functions,
+$|\mathcal L\psi(p)|\lesssim_\psi (1+\rho(p))^{-s-2}$ with constant
+controlled by finitely many Schwartz seminorms. Indeed for $R=\rho(p)\ge2$
+the portion $\rho(w)<R/2$ uses Taylor's bound $O_\psi(R^{-N}\rho(w)^2)$
+on $\rho(w)<1$ and rapid decay elsewhere. On $\rho(w)\ge R/2$ combine
+the two translates by symmetry, put $q=p+w$ and subtract $J_s(p)$ in
+the integral against $\psi(q)$. The missing part of the constant integral
+is rapidly decreasing since $\rho(q)>R/2$ there. For $\rho(q)\le R/2$
+the difference costs $O(\rho(q)R^{-s-2})$, and larger $q$ use rapid decay.
+The bounded region follows by the same local Taylor bound.
+Thus the pairing is continuous on this subspace by dyadic summation.
+Cutting off at infinity and correcting the integral with a fixed bump
+extends the equation to all such functions.
+
+With Fourier phase $-i(x\cdot\xi+t\tau)$ the multiplier is
+\begin{align*}
+ m(\xi,\tau)&=\int_W (1-\cos(x\cdot\xi+t\tau))J_s(x,t)\dd x\dd t\\
+ &=2(4\pi)^{k/2}\int_0^\infty(1-e^{-u|\xi|^2}\cos(u\tau))u^{-3/2}\dd u
+ =4\sqrt\pi(4\pi)^{k/2}\operatorname{Re}\sqrt{|\xi|^2+i\tau}.
+\end{align*}
+The $L^1$ norm of the second difference is $O_\psi(\min(1,\rho(w)^2))$,
+justifying Fubini. The last equality follows by integration by parts for
+positive real part and continuity to the imaginary axis.
+The multiplier is positive and smooth off zero. For $k=0$ it reduces to
+$2\sqrt{2\pi}\,|\tau|^{1/2}$.
+Dividing any smooth frequency test compactly supported away from zero
+by $m$ and taking the inverse transform shows that $\widehat v$ is supported
+at zero. Thus $v$ is a polynomial. Dilation in the growth bound excludes
+all terms of parabolic degree at least two.
+\end{proof}
+
+\subsection{Detection of the height}
+
+We adapt the detection argument of \cite[Proposition 6.4]{Cao}.
+For the Euclidean energy and compactness arguments on varying measures,
+see \cite[Lemmas 4.1--4.2]{OpenAI}.
+Fix $\gamma=1/4$ and $M>1$. Relative to a top $S$ with $H\ell(S)<D$,
+call $Q\subset S$ dominant if
+\begin{equation}\label{eq:propDom}
+ \beta_Q\ge M(\ell(Q)/\ell(S))^\gamma,\qquad
+ \beta_U\le M(\ell(U)/\ell(Q))^\gamma\beta_Q
+ \quad(Q\subset U\subset S).
+\end{equation}
+
+\begin{lemma}\label{lem:propDetect}
+There exist $L>1$ and $a,b,\tau_*>0$, uniform for fixed data and $M$,
+such that every dominant $Q$ with $0<\beta_Q\le\tau_*$ satisfies
+\[
+ \Theta_L(Q)\ge b\beta_Q\qquad\text{or}\qquad \alpha_L(Q)\ge a .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose there are counterexamples $Q_j\subset S_j$ for $L=j$ and
+$a=b=\tau_*=1/j$. Center at $p_{Q_j}$, dilate by $1/(H\ell(Q_j))$
+and normalize mass by the $s$th power of this dilation factor.
+Write $\mu_j$ for the resulting measures, $B_R=B(0,R)$ and
+$\delta_j=\beta_{\mu_j}(0,1)=\beta_{Q_j}$. The enlarged top radii in these
+coordinates are at least $(M/\delta_j)^4$. Hence the ADR bounds hold on
+every fixed range of scales for large $j$.
+The failed $\alpha$ alternative gives plane models $c_j m_{P_j}$ with
+discrepancy at most $2/(jH^{s+1})$ on unit Lipschitz tests supported in
+$B_{j/H}$. Testing with tents of arbitrarily small fixed radius at zero
+gives $\dist(0,P_j)\to0$, then a unit tent gives $c_j\asymp 1$.
+Passing to a subsequence,
+\[
+ \mu_j\rightharpoonup \nu=c\,m_W,\qquad W=V\times\R,\quad c>0 .
+\]
+Write $\mathcal E_j$ for the energy with $\mu_j$.
+For Lipschitz tests supported in any fixed ball with zero $\mu_j$-mean,
+the other failed alternative gives
+\begin{equation}\label{eq:propTest}
+ \delta_j^{-1}|\Lambda_{\mu_j}(g)|
+ \lesssim j^{-1}\big(\|g\|_{L^2(\mu_j)}^2+\mathcal E_j(g)\big)^{1/2}.
+\end{equation}
+Indeed pullback to the original scale $\lambda=H\ell(Q_j)$ multiplies
+the pairing and squared norm by $\lambda^s$ and the energy by $\lambda^{s-1}$.
+
+\smallskip\noindent\emph{Growth and tails.}
+Let $\Pi_R x=b_R$ describe a least squares fit on $B_R$, with $\Pi_R$
+the spatial orthogonal projection onto the normal space and $b_R$ the
+projected spatial mean. Define
+\[
+ v_j(p)=\delta_j^{-1}(\Pi_1 x_p-b_1).
+\]
+For $1\le R\le 4\delta_j^{-2}$ the first ancestor $U$ with enlarged radius
+at least $2R$ exists for large $j$, has enlarged radius below $2R/\sigma$,
+and its enlarged ball contains $B_R$. Thus \eqref{eq:propDom} yields
+$\beta_{\mu_j}(0,R)\lesssim \delta_j R^\gamma$.
+For $1\le R\le 2\delta_j^{-2}$, comparing fits at $R,2R$ on $B_R$ gives
+\[
+ \|\Pi_R-\Pi_{2R}\|+R^{-1}|b_R-b_{2R}|\lesssim\delta_j R^\gamma .
+\]
+For clarity, when $k\ge1$ a tube of width $\eta R$ about a vertical
+$(k-1)$-plane inside $B_R$ has mass $O(\eta R^s)$ by covering with
+$O(\eta^{-k-1})$ balls. Thus the spatial covariance $\Sigma_R$ of the
+normalized restriction has at least $k$ eigenvalues $\gtrsim R^2$.
+Choosing $\Pi_R$ on the bottom $d-k$ eigenspaces gives
+$\Sigma_R\gtrsim R^2(I-\Pi_R)$. Taking traces against $\Pi_{2R}$
+controls $\|\Pi_R-\Pi_{2R}\|_{\rm HS}^2=2\operatorname{tr}(\Pi_{2R}(I-\Pi_R))$
+by the mean squared error of the larger fit on $B_R$ divided by $R^2$.
+Comparing at the mean controls the offsets.
+When $k=0$ both projections are the identity and only the mean comparison
+is needed.
+
+Telescope over dyadic radii up to the first one at least $R$ and use
+the fit there. This gives
+\begin{align}
+ \int_{B_R}|v_j|^2\dd\mu_j&\lesssim R^{s+2+2\gamma}
+       &&(1\le R\le\delta_j^{-2}),\label{eq:propGrowth}\\
+ \int_{B_T^c}|v_j|\rho^{-s-2}\dd\mu_j&\lesssim T^{\gamma-1}+\delta_j
+       &&(T\ge2).\label{eq:propTail}
+\end{align}
+Indeed annuli at scale $r$ with $2r\le\delta_j^{-2}$ contribute
+$O(r^{\gamma-1})$ to \eqref{eq:propTail} by Cauchy--Schwarz.
+Farther out use $|v_j|\le(1+\rho)/\delta_j$.
+
+For a test as in \eqref{eq:propTest} supported in $B_h$, $h\ge1$,
+and $T\ge2h$, projection and antisymmetry give
+\begin{align}
+ \frac{\Pi_1\Lambda_{\mu_j}(g)}{\delta_j}
+ &=\tfrac12\iint_{B_T^2}(v_j(p)-v_j(q))(g(p)-g(q))J(p,q)
+    \dd\mu_j(p)\dd\mu_j(q)+\mathcal R_{j,T},\label{eq:propLocal}\\
+ |\mathcal R_{j,T}|&\lesssim T^{-1}\|gv_j\|_{L^1(\mu_j)}
+          +h(T^{\gamma-1}+\delta_j)\|g\|_{L^1(\mu_j)} .\notag
+\end{align}
+In the exterior term with $v_j(q)$, subtract $J(0,q)$ by cancellation
+of $g$ before taking the outer radius to infinity, then use
+\eqref{eq:propTail}. For the term with $v_j(p)$ integrate $J(p,q)$
+over $q\notin B_T$. This avoids dividing a fixed tail error by $\delta_j$.
+
+\smallskip\noindent\emph{Local energy and preservation of mass.}
+For each fixed $h\ge1$ we have
+\begin{equation}\label{eq:propEnergy}
+ \mathcal E_{j,B_h}(v_j)\lesssim_h 1\qquad(j\ \text{large}).
+\end{equation}
+Take a cutoff $0\le\chi\le1$ equal to one on $B_h$, supported in $B_{2h}$
+with Lipschitz constant $O(1/h)$. Subtract from a component of $v_j$
+its $\chi^2\dd\mu_j$-mean, calling the result $w$, and test with $g=\chi^2w$.
+Set $Y=\mathcal E_{j,B_{4h}}(\chi w)$. By \eqref{eq:propGrowth},
+$\|w\|_{L^2(B_{4h},\mu_j)}\lesssim_h1$. Also
+$\sup_p\int|\chi(p)-\chi(q)|^2J(p,q)\dd\mu_j(q)\lesssim h^{-1}$
+by the size bound and geometric summation.
+Expanding $g=\chi(\chi w)$ on $B_{4h}$ and bounding interactions outside
+by separation gives $\mathcal E_j(g)\lesssim_h 1+Y$.
+In the corresponding component of \eqref{eq:propLocal} at $T=4h$ use
+\[
+ (w(p)-w(q))(g(p)-g(q))
+ =|\chi(p)w(p)-\chi(q)w(q)|^2-w(p)w(q)|\chi(p)-\chi(q)|^2.
+\]
+The integrated error and $\mathcal R_{j,4h}$ are bounded in terms of $h$.
+Thus \eqref{eq:propTest} gives $Y\lesssim_h 1+j^{-1}\sqrt{1+Y}$,
+proving \eqref{eq:propEnergy}.
+
+By \eqref{eq:propGrowth} and duality, along a subsequence
+$v_j\mu_j\rightharpoonup v\nu$ locally, with $v$ satisfying the same
+growth estimate. We claim
+\begin{equation}\label{eq:propStrong}
+ |v_j|^2\mu_j\rightharpoonup |v|^2\nu .
+\end{equation}
+Fix $h$ and $0<\eta<1/10$. Take a maximal $\eta$-separated net in
+$W\cap\overline B_{h+1}$. About each point take a continuous bump
+$0\le\phi_i\le1$ supported in its $2\eta$-ball and equal to one
+on its $3\eta/2$-ball. Then $\zeta_i=\phi_i/\max(1,\sum_l\phi_l)$
+sum to one near $W\cap\overline B_{h+1}$, hence on $B_h\cap\supp\mu_j$
+for large $j$ by lower regularity. Since $\int\zeta_i\dd\nu>0$, we may set
+$a_{ji}=\int \zeta_i v_j\dd\mu_j/\int\zeta_i\dd\mu_j$.
+Then $u_{j,\eta}=\sum_i a_{ji}\zeta_i$ converges uniformly for fixed $\eta$
+to the corresponding $u_\eta$ for $v,\nu$.
+Enclose each support in a $4\eta$-ball $D_{ji}$ centered on $\supp\mu_j$
+within $\eta$ of the net point. These balls have bounded overlap.
+By Jensen, optimality of the weighted means, and \eqref{eq:propPoincare},
+\[
+ \int_{B_h}|v_j-u_{j,\eta}|^2\dd\mu_j
+ \le \sum_i\int\zeta_i|v_j-a_{ji}|^2\dd\mu_j
+ \lesssim \eta\sum_i\mathcal E_{j,D_{ji}}(v_j)\lesssim_h\eta .
+\]
+The same squared error bound holds for $v-u_\eta$ by lower semicontinuity
+(test against continuous vector fields compactly supported in $B_h$).
+Against any fixed continuous test there, replacement by the approximants
+in the second moments costs $O_h(\sqrt\eta)$ times its supremum norm
+by Cauchy--Schwarz. This proves \eqref{eq:propStrong}.
+
+\smallskip\noindent\emph{The equation and the contradiction.}
+Extend a smooth compactly supported mean-zero test $\psi$ on $W$ to a
+smooth compactly supported function in the ambient coordinates.
+Correct its $\mu_j$-mean by subtracting a multiple tending to zero of a
+fixed smooth bump with positive $\nu$-integral. These tests have a common
+support ball $B_h$ and uniformly bounded norms in \eqref{eq:propTest}.
+In \eqref{eq:propLocal} the part $\rho(p-q)<\eta$ is
+$O_T(\sqrt\eta)$ by \eqref{eq:propEnergy}, Cauchy--Schwarz and the
+Lipschitz bound. Away from the diagonal use weak convergence of the
+product measures with one factor $v_j\mu_j$ and one $\mu_j$.
+Continuous cutoffs suffice since $\nu(\partial B_T)=0$ and the first
+moments in thin boundary strips are controlled by \eqref{eq:propGrowth}.
+The limiting energy is locally finite by lower semicontinuity, using
+\eqref{eq:propStrong} for the square terms off the diagonal and then
+exhausting. Thus for $T>2h$,
+\[
+ \left|\tfrac{c^2}{2}\iint_{(W\cap B_T)^2}
+ (v(p)-v(q))(\psi(p)-\psi(q))J(p,q)\dd p\dd q\right|
+ \lesssim_{\psi,h} T^{\gamma-1}.
+\]
+By symmetry, after omitting $c^2$, the integral with factor $1/2$ is
+$\int_{W\cap B_T}v\mathcal L_T\psi\dd p$, where $\mathcal L_T$ integrates
+$(\psi(p)-\psi(q))J(p,q)$ over $q\in W\cap B_T$ in principal value.
+Indeed truncate symmetrically and use second differences near the support.
+Here $|\mathcal L_T\psi-\mathcal L\psi|\lesssim T^{-1}|\psi|$ inside $B_T$,
+while $\int_{W\setminus B_T}|v\mathcal L\psi|\dd p\lesssim_\psi T^{\gamma-1}$
+by growth and mean-zero decay. Sending $T$ to infinity and applying
+Lemma~\ref{lem:propFourier} shows $v$ is affine in space.
+
+On the other hand,
+\[
+ \int_{B_1}v_j\dd\mu_j=0,\qquad
+ \left\|\int_{B_1} v_j\otimes x_p\dd\mu_j(p)\right\|\le\delta_j,\qquad
+ \int_{B_1}|v_j|^2\dd\mu_j=1 .
+\]
+Indeed the middle matrix is $\mu_j(B_1)\Pi_1\Sigma_1\Pi_1/\delta_j$
+since $\Pi_1$ commutes with the covariance, and its trace is $\delta_j$.
+As $\nu(\partial B_1)=0$, the first two relations in the limit give
+orthogonality to all spatial affine functions on $B_1$, whereas
+\eqref{eq:propStrong} preserves the unit norm. This is impossible.
+\end{proof}
+
+\subsection{Packing and passage to all scales}
+
+We follow \cite[\S6.3]{Cao} step by step, with the same stopping scheme,
+choice of parameters and counting of records.
+\begin{proof}[Proof of Theorem~\ref{thm:propagation}]
+Choose $M$ so large that $M^{-2}\sum_{l\ge1}\sigma^{2\gamma l}<1/4$,
+then fix the constants of Lemma~\ref{lem:propDetect}. For a finite tree
+$\mathcal T$ containing all ancestors up to its top $S$, $H\ell(S)<D$,
+set $B(\mathcal T)=\sum_{Q\in\mathcal T}\beta_Q^2\mu(Q)$.
+The cubes failing the first bound in \eqref{eq:propDom} contribute
+$O_M(\mu(S))$ by summation over levels. For a failure of the second at
+an ancestor $U$ lying $l$ levels above $Q$, charge
+$M^{-2}\sigma^{2\gamma l}\beta_U^2\mu(Q)$ to $U$. All such charges sum
+to at most $B(\mathcal T)/4$. For the dominant cubes with
+$\beta_Q\le\tau\le\tau_*$ use
+\[
+ \beta_Q^2\le b^{-2}\Theta_L(Q)^2+\tau^2a^{-2}\alpha_L(Q)^2 .
+\]
+By \eqref{eq:propBessel} and Lemma~\ref{lem:alpha} the second term
+sums to at most $C_L\tau^2a^{-2}(\mu(S)+B(\mathcal T))$ and the first
+to $O_{b,L}(\mu(S))$. Choose $0<\tau\le\tau_*$ with
+$C_L\tau^2a^{-2}\le1/4$. The two contributions to be absorbed now
+total at most $B(\mathcal T)/2$. Since $\beta_Q$ is bounded,
+\begin{equation}\label{eq:propTree}
+ B(\mathcal T)\lesssim\mu(S)+
+ \sum_{Q\in\mathcal T:\,\beta_Q>\tau}\mu(Q).
+\end{equation}
+Start at any $S$ with $\beta_S\le\tau$ and stop just before the first
+cube with $\beta>\tau$ on each chain. Applying \eqref{eq:propTree}
+and then Lemma~\ref{lem:alpha} to finite depths gives, by monotone convergence,
+\begin{equation}\label{eq:propStop}
+ \sum_{Q\text{ before exit}}\mathbf1_{\{\alpha_L(Q)\ge a\}}\mu(Q)
+ \le C_{\rm stop}\mu(S).
+\end{equation}
+
+For each child $Q$ of $U$, containment of enlarged balls gives
+$\beta_Q\le C_1\beta_U$ for fixed $C_1>1$. Choose an integer $N>2C_{\rm stop}$,
+$0<d_0<\tau C_1^{-N-2}$, and an integer $h$ with $M\sigma^{\gamma h}<d_0$.
+Every $P$ with $\beta_P>\tau$ and $H\ell(P)<D$ has a descendant $S$
+within a fixed number $m_0$ of generations such that
+$\beta_S\le d_0 C_1^{-h}$ and $\mu(S)\ge c\mu(P)$.
+Indeed apply \eqref{eq:F} in $B(p_P,c_*\ell(P))$, taking $c_*\le1$.
+For the resulting $B(y,r)$ use the largest cube containing $y$ with
+length at most $r/(2H+2C_*)$. It lies in $P$, its enlarged ball lies
+in $B(y,r)$ and its length is comparable to $r$. Therefore
+$\beta_S\lesssim_{H,\sigma,C_*}\eps$. Choose $\eps$ small enough and
+use $r\gtrsim_\eps\ell(P)$.
+
+The first $h$ generations below $S$ have $\beta\le d_0$. On any chain
+that exits, mark each new strict record of $\beta$ above $d_0$.
+The first record is at most $C_1d_0$ and successive records increase by
+at most a factor $C_1$. At least $N$ records thus occur strictly before
+exit. Each is dominant relative to $S$ by its depth and the record property.
+If none of these records has $\Theta_L\ge bd_0$, they all have
+$\alpha_L\ge a$ by Lemma~\ref{lem:propDetect}.
+By \eqref{eq:propStop} the points of $S$ on such exiting chains have
+mass at most $C_{\rm stop}\mu(S)/N$. The remaining set $X_P\subset S$ has mass
+at least $c\mu(P)/2$. Every chain through $X_P$ either never exits
+or contains a cube with $\Theta_L\ge bd_0$ strictly before exit.
+
+Fix a top $S_0$ with $H\ell(S_0)<D$. For each $p\in S_0$ group the cubes
+$P\subset S_0$ with $\beta_P>\tau$ and $p\in X_P$ by generation modulo
+$m_0+1$. In each group the next such cube is strictly below the chosen
+$S$ for the preceding one, so an exit has occurred by then.
+There is therefore a cube with $\Theta_L\ge bd_0$ strictly between
+each consecutive pair. These intervals of generations are disjoint
+within a group. Integrating the resulting count and using \eqref{eq:propBessel},
+\[
+ \sum_{P\subset S_0:\,\beta_P>\tau}\mu(P)
+ \lesssim (m_0+1)\left(\mu(S_0)+(bd_0)^{-2}
+              \sum_{Q\subset S_0}\Theta_L(Q)^2\mu(Q)\right)
+ \lesssim\mu(S_0).
+\]
+Now \eqref{eq:propTree} at arbitrary depth bounds the full square sum.
+
+Finally, for $p\in Q$ and $\sigma\ell(Q)<r\le\ell(Q)$,
+$\beta_\mu(p,r)\lesssim_{H,\sigma}\beta_Q$ by containment.
+For $R<\sigma D/H$ use the smallest lattice length at least $R$.
+The tops of that length meeting $B(z,R)$ have total mass $O(R^s)$,
+so integration gives \eqref{eq:S}. For finite $D$ and $R\ge\sigma D/H$
+cover $E$ by boundedly many balls of radius $\sigma D/(2H)$ and apply
+the preceding estimate at small scales. The remaining scales contribute
+at most $O(D^s(1+\log^+(R/D)))=O(R^s)$ by the uniform bound for $\beta$.
+\end{proof}
+\section{Quantitative absolute continuity in time}\label{sec:time}
+\begin{proposition}\label{prop:time}
+For an $s$-ADR measure with $s=k+2$ and $k\in\{0,\ldots,d-1\}$,
+condition \eqref{eq:S} implies \eqref{eq:power}.
+\end{proposition}
+\begin{proof}
+Center and rescale the ball in \eqref{eq:power} to $B(0,1)$, so $D>1$.
+Take
+\[
+ w(x,t)=\exp(-\sqrt{1+|x|^2+t^2}),\qquad \nu=\pi_\#(w\mu).
+\]
+The mass is bounded above and below by positive constants and
+the second moment is bounded, uniformly by ADR. Let $G_v$ be
+the centered Gaussian density of variance $v$ on the line.
+For $u_r=G_{r^4}*\nu$ the key estimate is
+\begin{equation}\label{eq:fisher}
+ \int_0^1 r^4\int_\R \frac{|u_r'(a)|^2}{u_r(a)}\dd a\,\frac{\dd r}r
+ \lesssim 1 .
+\end{equation}
+
+\subsection*{Localizing the derivative}
+At each $0<r<1$ take a smooth spatial partition of unity $\psi_i$ at mesh
+$r$ supported in fixed dilates of the grid cubes with gradients $O(1/r)$.
+For $z=(a-t)/r^2$ use a smooth even partition of unity
+$\chi_m$, $m=0,1,\ldots$, supported in $m\le |z|\le m+2$ with uniformly
+bounded derivatives. Take $\chi_0=\phi(|z|)$ with $\phi$ equal to
+one on $(-\infty,1]$ and zero on $[2,\infty)$, and for $m\ge1$ take
+$\chi_m=\phi(|z|-m)-\phi(|z|-m+1)$.
+Write $u'_r(a)=\sum_m\sum_i I_{im}$, where
+\[
+ I_{im}=\int \psi_i(x)\chi_m((a-t)/r^2)G_{r^4}'(a-t)w(x,t)\dd\mu(x,t).
+\]
+Use only patches meeting $E$. Fix $a,r,m$ and in each such patch choose
+$p_i\in E$ there. Put $w_i=w(p_i)$, $D_i=B(p_i,r)$ and
+$R_m=C_d\sqrt{m+3}\,r$ with $C_d$ large enough to contain the patch in
+$B(p_i,R_m/2)$. The $D_i$ have bounded overlap for each $m$, by the
+spatial grid alone. We eliminate these choices before integrating in $a$.
+
+On the patch the change in $\log w$ is $O((m+3)r)$. Freeze $w$ at
+$w_i$. The remaining test has zero integral against every
+vertical plane measure since it is odd around $t=a$ at fixed $x$.
+Its supremum and parabolic Lipschitz constant are bounded respectively by
+$C(1+m)^N e^{-m^2/2} r^{-4}$ and $C(1+m)^N e^{-m^2/2}r^{-5}$.
+Indeed the ordinary time derivative costs $r^{-2}$ and the spatial
+gradient costs $r^{-1}$, and at distances above $r$ use the size bound.
+Thus for every $q\in D_i\cap E$ the discrepancy estimate and the
+freezing error give
+\begin{equation}\label{eq:patch}
+ |I_{im}|\le C e^{-m^2/2+C(m+1)}
+        w_i r^{s-4}\big(\alpha_2(q,R_m)+r\big).
+\end{equation}
+Powers of $m+3$ from the aperture and growth are absorbed into
+the exponential. On $D_i$, $|a-t|\le(m+3)r^2$ and $w\asymp w_i$.
+Consequently
+\[
+ u_r(a)\gtrsim \sum_i e^{-(m+3)^2/2} w_i r^{s-2}.
+\]
+By weighted Cauchy--Schwarz, squaring \eqref{eq:patch} and averaging
+over $D_i$, we obtain
+\[
+ \frac{|\sum_i I_{im}|^2}{u_r(a)}
+ \lesssim e^{-m^2/2+C'(m+1)}r^{-6}
+ \int_{|t_q-a|\le(m+3)r^2}
+    \big(\alpha_2(q,R_m)^2+r^2\big)w(q)\dd\mu(q).
+\]
+The factor $r^{-6}$ results from $r^{2s-8}/(r^{s-2}r^s)$.
+Apply Cauchy--Schwarz over $m$ with summable weights $2^{-m}$,
+integrate over $a$, and multiply by $r^4$. The result is at most
+\[
+ C\sum_{m\ge0} e^{-m^2/4}\int
+       \big(\alpha_2(q,R_m)^2+r^2\big)w(q)\dd\mu(q).
+\]
+For $R_m\le1$ integration in $\dd r/r=\dd R_m/R_m$ is uniformly bounded
+by \eqref{eq:alpha-cont}, splitting space into parabolic annuli about
+zero with radii $1,2,4,\ldots$ and using exponential decay of $w$.
+For $R_m>1$ boundedness of $\alpha_2$ costs $O(1+\log(m+3))$.
+This proves \eqref{eq:fisher}.
+
+\subsection*{Entropy and small sets}
+For $u=G_v*\nu$ one has $\partial_v u=u''/2$ and hence
+\[
+ \frac{d}{dv}\int u\log u=-\frac12\int |u'|^2/u .
+\]
+To justify this on compact subintervals of $(0,1]$, mass near the origin
+gives $u(a)\ge c e^{-C(1+a^2)}$, and $u,u',u''$ decay exponentially
+by the tails of $\nu$. Integrate by parts on finite intervals and pass to
+the limit, using positivity for the last integral.
+Since $v=r^4$, \eqref{eq:fisher} bounds the entropy from above uniformly
+down to zero, starting at variance one. The negative part is bounded
+using the second moment and $z\log z\ge -a^2 z-e^{-1-a^2}$ for $z\ge0$.
+Thus $\int u\log^+ u\lesssim 1$.
+For any open $U$ and $K>1$, weak convergence as $v\downarrow0$ gives
+$\nu(U)\le K|U|+C/\log K$. Outer regularity extends this bound to
+Borel sets. In particular $\nu$ is absolutely continuous. Since $w$ is
+bounded below on the unit ball and all constants are uniform, undoing the
+normalization proves that for every $\eta>0$ there is $\delta>0$ such that
+\begin{equation}\label{eq:small}
+ |U|\le\delta r^2\ \Longrightarrow\
+ \mu(B(p,r)\cap\pi^{-1}U)\le\eta\mu(B(p,r)),\quad p\in E,\quad r<D .
+\end{equation}
+
+\subsection*{Iteration on the time line}
+Keep the normalization $D>1$. Fix $\eta$ small.
+For $0<\lambda<1$ let $O$ be the open set where the uncentered interval
+maximal function of $\mathbf1_U$ exceeds $\lambda$.
+Then $\nu(U\setminus O)=0$ and $|O|\le C_1|U|/\lambda$.
+Assume $|U|\le\lambda/C_1$. Partition $O$ up to endpoints into
+maximal dyadic intervals $I$ with $4I\subset O$ (use closed dilates).
+The $2I$ have bounded overlap, since on $2I$ distance to $O^c$ is
+comparable to $|I|$ by failure of the parent. Some point of $O^c$
+is within $C|I|$ of $I$, so $|U\cap I|\le C_2\lambda|I|$.
+
+Cover the points of $E$ with time in $I$ by balls centered at these
+points of radius $r_I=\sqrt{|I|}/2$, using a maximal $r_I/2$-separated
+net. Overlap is bounded and all such balls lie over $2I$. On each ball
+$w$ varies by a bounded factor. Choose $\lambda$ with
+$4C_2\lambda\le\delta$ in \eqref{eq:small}. Applying that estimate to
+$U\cap I$ and summing first over the balls and then over $I$ yields
+$\nu(U)\le C_3\eta\nu(O)$, where $C_3$ is independent of $\eta,\lambda$.
+Choose $\eta$ first so that $C_3\eta\le1/2$. Each iteration costs
+a factor at most $C_1/\lambda>1$ in length and gains a factor two
+in the mass estimate. Iterating while the length is at most
+$\lambda/C_1$ and using $\nu(\R)\lesssim1$ gives
+$\nu(U)\lesssim |U|^{\log 2/\log(C_1/\lambda)}$. This includes null
+sets by absolute continuity. Restriction to the unit ball and rescaling
+prove \eqref{eq:power}.
+\end{proof}
+\section{Conclusions and the codimension threshold}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+On every sharp annulus $A_s$ acts componentwise as the operator for
+$R_s$ minus its adjoint. Hence either test gives the $A_s$ bound.
+Proposition~\ref{prop:seeds} gives the dimension, \eqref{eq:T}
+and \eqref{eq:F}, so Theorem~\ref{thm:propagation} gives \eqref{eq:S}.
+Conversely Theorem~\ref{thm:converse} gives all indicated operator bounds:
+the Gaussian vanishes to every order at $t=0$ away from $x=0$,
+so $R_s,A_s$ satisfy \eqref{eq:oddclass} by homogeneity.
+Proposition~\ref{prop:time} gives \eqref{eq:power}. Taking for $U$ the
+projection of $E\cap\overline B(p,r)$, the lower mass bound gives
+\eqref{eq:P}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hsdc}]
+First, boundedness of $Q_s$ excludes even arbitrarily close product
+approximations at radii below the diameter. Otherwise normalize a
+sequence of such balls to unit size with center zero, with $a_m\to0$
+for a fixed $m\in\{k+1,k+2\}$. The limit has the scalar bound and agrees
+on $B(0,1)$ with a spatial $m$-volume times a time measure, by
+\cite[Lemma 2.5]{HJ}. This contradicts Lemma~\ref{lem:product}.
+Thus Theorem~\ref{thm:converse} gives the small-scale estimate for
+the known implication from \eqref{eq:S} to HSDC
+\cite[Lemma 3.13]{HJ}.
+For bounded support, radii between $D$ and $R$ cost at most
+$C D^s\log(R/D)\lesssim R^s$ when $R>D$.
+The implication back when $s\ge d$ follows from
+Proposition~\ref{prop:seeds}(c) and Theorem~\ref{thm:propagation}.
+
+Suppose $s<d$. Let $C$ be the middle-half Cantor set with similarities
+$u\mapsto u/4$ and $u\mapsto (u+3)/4$. Use the product of two natural
+Cantor probability measures, Lebesgue measure on $[0,1]^{s-1}$, and
+point masses in all remaining coordinates, including time. This is
+possible since $s+1\le d$. It is $s$-ADR: a basic interval at level
+$n$ has length $4^{-n}$ and mass $2^{-n}$, and a ball of comparable
+radius meets boundedly many such intervals and contains a smaller one
+at a support center. Distances on the support are Euclidean and both
+heat kernels vanish. The support lies uniformly far from flatness
+at all small scales. Indeed in a ball of radius $r<1$ centered on it,
+take a basic square of side between $r/64$ and $r/16$ containing the
+two Cantor coordinates. Three corners forming a right angle, together
+with steps of length $r/16$ from one corner along the $s-1$ interval
+axes in directions remaining in the cube, give an $(s+1)$-simplex
+in the concentric half ball with orthogonal edges comparable to $r$.
+Each vertex belongs to the support. Some vertex is a distance at
+least $c_s r$ from any given spatial $s$-plane, by orthogonal
+projection of the edge directions. Lower growth near that vertex gives
+$\beta_\mu(p,r)\gtrsim_s1$, which precludes \eqref{eq:S}.
+
+If the discrepancies $a_m$ could tend to zero at these scales, the
+same compactness argument would give a local product on the single
+time slice. Its spatial factor is an $m$-plane with $m\le s$.
+The normalized simplices persist in the unit ball by compactness and
+the lower mass bound, which is impossible. Thus HSDC holds at small
+scales, and larger scales satisfy the packing estimate by finite mass
+and the logarithmic bound above.
+\end{proof}
+
+\subsection*{Two weaker time tests at integer dimension}
+The proof gives two further criteria when $s=k+2$, $0\le k<d$ an
+integer. First, in every codimension \eqref{eq:S} is equivalent to
+boundedness of $A_s$ together with HSDC and \eqref{eq:T}.
+Indeed $s\ge d$ was used in Proposition~\ref{prop:seeds}(c) only to
+deduce \eqref{eq:T}. In the other direction use \eqref{eq:P} and the
+first paragraph of the proof of Theorem~\ref{thm:hsdc}.
+
+Second, given boundedness of $A_s$, it suffices that for some
+$1/2<\alpha\le1$ and $c>0$, every $p\in E$, $0<r<D$ and $0<h<1$,
+the times in $E\cap\overline B(p,r)$ contain at least $c h^{-\alpha}$
+points separated by at least $hr^2$. This condition follows from
+\eqref{eq:P} with $\alpha=1$ by a maximal separated set argument.
+It gives \eqref{eq:T} by choosing one sufficiently small $h$ and
+using radius $r/2$. It passes to limits at interior radii: for a fixed
+$h$ take convergent subsequences of the requisite finite configurations
+in the closed balls with approximating centers. Their separations persist.
+If desired one can work with radius $r/2$ and separation parameter $4h$
+for $h<1/4$, using one point for the other scales.
+In the final product tangent of the descent, the time factor has mass
+comparable to $u^{(s-j)/2}$ in intervals of radius $u$ centered on its
+support. This follows from the same product boxes as in
+Lemma~\ref{lem:product}. When $j>k$, disjoint intervals of radius $h/3$
+give at most $O(h^{-1/2})$ such points in the unit ball, a contradiction.
+The descent therefore gives \eqref{eq:F}, and
+Theorem~\ref{thm:propagation} applies.
+
+The exponent $1/2$ itself fails. We use the product in
+\cite[Theorem 7.1(A)]{HJ} with the Cantor construction of
+\cite[\S10.1]{Cao}. Take spatial volume on a $(k+1)$-plane
+times an unbounded $1/2$-ADR time measure in the ordinary Euclidean metric.
+For example, extend the natural Cantor probability measure above to
+$4^n C$ by dilation and multiplication by $2^n$, for $n\ge0$.
+These measures agree on the smaller copies, the added parts escaping to
+infinity. Their union has the asserted estimates by taking a copy much
+larger than the test interval and its distance to zero.
+On the support of this time measure inside an interval of radius $r^2/8$
+around the center time, a maximal $hr^2$-separated family has at least
+$c r/(hr^2)^{1/2}$ points by covering and regularity. They occur in the
+space-time ball at the spatial center, giving the condition for $\alpha=1/2$.
+The admissible spatially odd transforms are bounded by
+\cite[Theorem 7.1(A)]{HJ}. To see why \eqref{eq:S} fails, write $U$
+for the spatial direction of the product and $V$ for that of a
+candidate vertical $k$-plane $P$. Take a unit vector in $U\cap V^\perp$.
+On an inscribed product box the spatial variance integral along this
+vector is bounded below by $c r^{k+3}$ for every affine offset, and
+the time mass is comparable to $r$. Thus
+$\int_{B(p,r)}d(q,P)^2\dd\mu(q)\gtrsim r^{s+2}$ at every scale,
+as in \cite[\S10.1]{Cao}.
+
+\subsection*{A second application of the scalar kernel}
+We give a related consequence in the group of Section~\ref{sec:converse}.
+There the horizontal Riesz kernel is
+\[
+ K_s(z,t)=\frac{|z|^2z+4tJz}{\rho(z,t)^{s+3}} .
+\]
+
+\begin{corollary}\label{cor:heis}
+Let $0\le k<2n$ be an integer and $s=k+2$. On an $s$-ADR measure in
+$\HH^n$, the vertical estimate \eqref{eq:S} is equivalent to simultaneous
+boundedness of the annular operators of $K_s$ and $Q_s$, with argument
+$q^{-1}p$. Both then have bounded maximal lower truncations.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:converse} gives the bounds. For $k\ge n$, Cao's
+theorem \cite[Theorem 1.1]{Cao} already gives the geometric conclusion
+from $K_s$ alone. For $k<n$ it suffices by the same theorem to check his
+HSDC. Its comparison measures agree locally with left translates of
+products on isotropic linear planes of dimension $m=k+1$ or $k+2$,
+as in \cite[(2.14)]{HJ}. The symplectic form vanishes on each such plane.
+If their discrepancy could approach zero below the diameter, translate
+and dilate as above. The local product limit lemma \cite[Lemma 2.5]{HJ}
+in the Heisenberg setting gives such an isotropic product in the unit
+ball. The scalar bound passes to the limit and contradicts
+Lemma~\ref{lem:product}. Large scales for bounded support are harmless
+as before.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{AH} P. Auscher and T. Hyt\"onen,
+Orthonormal bases of regular wavelets in spaces of homogeneous type,
+\href{https://arxiv.org/abs/1110.5766v3}{arXiv:1110.5766v3}.
+See also the addendum \href{https://arxiv.org/abs/1503.05397}{arXiv:1503.05397}.
+\bibitem{Cao} M. Cao,
+The David--Semmes problem in the Heisenberg group,
+\href{https://arxiv.org/abs/2612.21895v1}{arXiv:2612.21895v1}.
+\bibitem{Hof} J. Hoffman,
+Riesz transform bounds imply parabolic uniform rectifiability of graphs,
+\href{https://arxiv.org/abs/2610.32534v2}{arXiv:2610.32534v2}.
+\bibitem{HHM} J. Hoffman, M. Hyde and M. Mourgoglou,
+Parabolic Reifenberg parametrizations and corona decompositions, with applications
+to singular integrals,
+\href{https://arxiv.org/abs/2610.42142v2}{arXiv:2610.42142v2}.
+\bibitem{HJ} J. Hoffman and B. Jaye,
+On singular integrals and quantitative rectifiability in parabolic space and the
+Heisenberg group, \href{https://arxiv.org/abs/2510.26934v4}{arXiv:2510.26934v4}.
+\bibitem{HLYY} T. Hyt\"onen, S. Liu, D. Yang and D. Yang,
+Boundedness of Calder\'on--Zygmund operators on non-homogeneous metric measure
+spaces, \href{https://arxiv.org/abs/1011.2937v2}{arXiv:1011.2937v2}.
+\bibitem{MMP} A. Merlo, M. Mourgoglou and C. Puliatti,
+Local $Tb$ theorems with applications to the Neumann problem and caloric measure,
+\href{https://arxiv.org/abs/2610.40135v2}{arXiv:2610.40135v2}.
+\bibitem{OpenAI} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Riesz-transforms-and-uniform-rectifiability-in-higher-codimension-September-24-2026}{Riesz transforms and uniform rectifiability in higher codimension},
+preprint, September 24, 2026.
+\end{thebibliography}
+\end{document}
