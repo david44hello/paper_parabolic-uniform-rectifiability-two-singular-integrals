@@ -1,9 +1,9 @@
 # Two Singular Integrals Together Characterize Parabolic Uniform Rectifiability in Every Codimension
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/KSNDK.MJXGM  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25646288  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25704407  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25646287
 
 ## Abstract
@@ -24,8 +24,8 @@ Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_paraboli
 
 ## Contents
 
-- `paper/parabolic_uniform_rectifiability_two_singular_integrals_v1.pdf`: the paper (v1, 20 pages).
-- `paper/parabolic_uniform_rectifiability_two_singular_integrals_v1.tex`: its LaTeX source.
+- `paper/parabolic_uniform_rectifiability_two_singular_integrals_v2.pdf`: the paper (v2, 20 pages).
+- `paper/parabolic_uniform_rectifiability_two_singular_integrals_v2.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization.
 - `LICENSE`: rights notice for the Lean files and documentation.
 - `NOTICE`, `licenses/Apache-2.0.txt`: third-party attribution and license text for two adapted files.
@@ -43,8 +43,8 @@ Earlier versions remain available at their tags.
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 05:05:25 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981647** (`2026-12-26 05:12:05 UTC`)
-- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](timestamps/v1-lean/SHA256SUMS.txt) (548 files: `lean/`, `LICENSE`, `NOTICE`, `licenses/Apache-2.0.txt`) | RFC 3161 (DigiCert): `2026-12-28 01:50:16 UTC` (verified) | Bitcoin (OpenTimestamps): submitted `2026-12-28 01:50 UTC`
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_parabolic-uniform-rectifiability-two-singular-integrals/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_parabolic-uniform-rectifiability-two-singular-integrals/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 05:05:25 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981647** (`2026-12-26 05:12:05 UTC`)
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_parabolic-uniform-rectifiability-two-singular-integrals/blob/main/timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_parabolic-uniform-rectifiability-two-singular-integrals/blob/main/timestamps/v1-lean/SHA256SUMS.txt) (548 files: `lean/`, `LICENSE`, `NOTICE`, `licenses/Apache-2.0.txt`) | RFC 3161 (DigiCert): `2026-12-28 01:50:16 UTC` (verified) | Bitcoin (OpenTimestamps): submitted `2026-12-28 01:50 UTC`
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
