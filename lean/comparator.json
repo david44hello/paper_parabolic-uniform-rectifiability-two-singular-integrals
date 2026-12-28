@@ -1,0 +1,37 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Parabolic.group_corollary",
+    "Parabolic.uniform_group_scalar",
+    "Parabolic.high_codimension",
+    "Parabolic.projection_dimension",
+    "Parabolic.projection_flat",
+    "Parabolic.scalar_dimension",
+    "Parabolic.scalar_flat",
+    "Parabolic.hsdc_flat",
+    "Parabolic.propagation",
+    "Parabolic.projection_square",
+    "Parabolic.scalar_square",
+    "Parabolic.low_codimension_square",
+    "Parabolic.criterion_geometric",
+    "Parabolic.uniform_group_scalar_max",
+    "Parabolic.square_to_heat",
+    "Parabolic.low_codimension",
+    "Parabolic.criterion_operators",
+    "Parabolic.square_to_power",
+    "Parabolic.characterization",
+    "Parabolic.square_to_odd_three",
+    "Parabolic.main_result",
+    "Parabolic.uniform_group_odd_three",
+    "Parabolic.direct_main",
+    "Parabolic.direct_low",
+    "Parabolic.direct_group"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

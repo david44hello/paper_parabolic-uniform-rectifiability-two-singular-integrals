@@ -1,0 +1,234 @@
+version: v0.4
+project:
+  name: Parabolic heat and scalar criteria for uniform rectifiability and the sharp codimension threshold, given cited estimates
+  description: >-
+    Twenty-five statements are compared. Twenty-four assume results from the literature. All regularity and operator bounds use positive constants.
+    Regular measures are finite on compact sets. ADR requires a regular measure, positive support diameter D and a positive regularity constant C. Annular bounds require almost-everywhere absolute convergence for each real L² input and a uniform L² output bound on every open annulus with 0 < a < b. Square and HSDC test every support center and every positive outer radius. Projection with b > 0 requires the support in every closed support-centered ball of radius 0 < r < D to project to a time set of length at least b r². In HSDC the comparison measures have the same regularity constant C and agree on the triple ball with a translated product of isotropic plane volume of dimension k+1 or k+2 and a regular nonzero time measure. Threshold and packing bound are positive. Product discrepancy tests real 1-Lipschitz functions with closed support contained in the triple ball. Each positive lower truncation retains only distances strictly above its threshold. For each support-centered open ball of radius 0 < R < D, spread with b > 0 gives two support points in the ball separated in time by at least b R². Flatness gives, for each ε > 0, a support-centered subball of radius r ≥ f(ε)R with its double in the original ball and spatial error strictly below εr.
+    At every support center and 0 < r < D the open-ball mass lies between r^s/C and C r^s. Square packs squared beta numbers for affine spatial planes of dimension exactly k. HSDC packs the points and scales at which at least one normalized product error is strictly below the threshold. The subball factor f(ε) is positive for every ε > 0. In the subball all support points have spatial distance at most some e < εr from one affine spatial k-plane. Maximal bounds require, for each real L² input, almost-everywhere absolute convergence at each positive lower truncation and an L² estimate for the pointwise supremum of the norms. Lifts are pushforwards of parabolic measures by (x,t) ↦ (x,0,t).
+    Dimensions d, n and k are nonnegative integers. The alignment gives each hypothesis. See Normalizations in the guide for the precise gauge, derivative norms, kernels, square bounds and product error.
+    Corollary 7.1 (group_corollary). For fixed integers n > 0 and 0 ≤ k < 2n and a (k + 2)-ADR measure on the Heisenberg group, the vertical square estimate is equivalent to simultaneous L² annular bounds for the horizontal Riesz and scalar kernels. Whenever the equivalent conditions hold, both maximal lower truncations are L² bounded. The inputs are CaoForward and CaoReverse, together with Cao43_44 for all natural n,k and AH123, group ProductLimit and group HLYY11i for every positive integer n.
+    The scalar conclusions uniform_group_scalar and uniform_group_scalar_max have the same dimensional range as uniform_group_odd_three. They assume the plane and testing estimates on a fixed family of measures, with the group maximal theorem for the latter.
+    Proposition 4.1(a,b). For integer d > 0 and 0 < s < d+2, assume s-ADR and an L² annular bound for time-even heat. Adding a projection bound (projection_dimension, projection_flat) or a scalar annular bound (scalar_dimension, scalar_flat) forces s = k+2 for some integer 0 ≤ k < d and gives positive spread and uniform flat subballs. The group maximal estimate at parameter d is assumed in both cases. The scalar alternative also assumes the parabolic product limit. The flatness bounds are uniform at fixed dimensions, positive regularity and input bounds.
+    Theorem 1.2, counterexamples (high_codimension). For integers 0 ≤ k and d ≥ k + 3 there exists a compactly supported (k + 2)-ADR measure satisfying HSDC for some positive threshold and bound. Both heat kernels vanish on distinct support pairs and no positive square bound holds. This is unconditional.
+    Proposition 4.1(c) (hsdc_flat). For integers 0 ≤ k < d ≤ k + 2, s = k + 2, fix C,M,ε > 0 and a positive HSDC packing bound P at the same regularity constant C. For s-ADR measures with regularity constant C, time-even heat annular bound M and HSDC at threshold ε with parameter P, positive time spread and flat subballs at each positive tolerance hold uniformly. Given group HLYY11i at parameter d and parabolic ProductLimit.
+    Theorem 5.1 (propagation). Fix integers 0 ≤ k < d, s = k + 2, C,b,N > 0 and a function f positive on positive tolerances. For s-ADR measures with regularity constant C, time spread b, flat subballs with relative radii f and time-even heat annular bound N imply a uniform vertical square estimate. Given Cao31 at d,k.
+    For s-ADR measures with integers 0 ≤ k < d and s = k+2, an annular bound for either heat kernel implies a uniform square bound when paired with a projection lower bound (projection_square), a scalar bound (scalar_square) or, if d ≤ k+2, HSDC (low_codimension_square). All three assume group HLYY11i at d and Cao31 at d,k. The last two also assume parabolic ProductLimit. The bound is uniform with dimensions, regularity, positive thresholds and test bounds fixed. For 0 < s < d+2, criterion_geometric gives the geometric conclusion under the same measure and numerical conditions as characterization below, assuming only group HLYY11i at d, parabolic ProductLimit and Cao31 for every k < d.
+    Theorem 1.2, low codimensions (low_codimension). For integers 0 ≤ k < d ≤ k + 2, s = k + 2 and s-ADR with fixed C > 0, the square estimate is equivalent to HSDC with either heat annular bound. A common positive square bound gives a uniform positive HSDC threshold and common positive packing and heat bounds for both kernels. For each fixed positive threshold, a common positive packing and heat bound gives a uniform positive square bound. HSDC uses the same C. Assume group HLYY11i and parabolic ProductLimit in every positive integer dimension d. Both testing estimates hold uniformly on lifts at each d. Assume Cao31 and the two family estimates CaoForwardOn and Cao43_44On on lifts for every pair of integers 0 ≤ k < d ≤ k + 2.
+    Proposition 6.1 (square_to_power). For integers 0 ≤ k < d, s = k + 2 and fixed C,M > 0, each s-ADR measure with constant C and square bound M satisfies the time power estimate with uniform positive W and θ. In every open support-centered ball of radius 0 < r < D, the mass over any Borel set U of times is at most W times r to the power s times the θ-th power of the ratio of the length of U to r². Given Cao43_44On at d,k on the family of lifts.
+    At fixed d, characterization gives the three criteria, the named maximal estimates and the time power estimate under the hypotheses of main_result at d except CaoBestOn, AHPar and HLYYUniform. Its operator conclusions are isolated in criterion_operators. The heat implication from geometry is square_to_heat. The alignment below specifies the inputs and positive constants for each implication.
+    The kernel bounds B refer to real kernels smooth off the origin and odd under spatial reflection there. For all positive r, multiply the kernel at (rx, r²t) by r raised to s. On the closed gauge annulus from 1/2 to 2 the operator norm of its jth derivative is bounded by B j for each natural j including zero. Each positive lower cutoff keeps distances strictly greater than the cutoff.
+    square_to_odd_three. Theorem 3.1, parabolic odd kernels. Fix integers 0 ≤ k < d, s = k + 2 and positive constants C,M. For s-ADR measures with regularity constant C and square bound M, the maximal lower truncations are L² bounded uniformly with common bounds B only through order two. Higher derivative bounds may vary with the kernel. Assume AHPar and HLYYUniform at d and CaoBestOn at d,k on lifts.
+    main_result. Theorem 1.1. In every positive integer dimension d, for 0 < s < d + 2 and positive C,M, assume s-ADR with constant C. The hypothesis is either the geometric condition with square bound M or an annular bound M for either heat kernel together with a scalar annular bound M or a projection bound 1/M. Each analytic alternative in Criterion includes a heat test. The conclusions include geometry, the three named annular and maximal bounds, the projection lower bound, the time power estimate and a separate uniform maximal bound for each choice of odd kernel bounds B. Assume group HLYY11i, parabolic ProductLimit, AHPar and HLYYUniform at every positive d and AH123On and AH123AntiOn on all lifts at each such d. Assume Cao31, CaoForwardOn, Cao43_44On and CaoBestOn for every pair 0 ≤ k < d, with the last three on the lifted family.
+    uniform_group_odd_three. Theorem 3.1, Heisenberg odd kernels. Fix integers n > 0 and 0 ≤ k < 2n, s = k + 2 and positive C,M. For s-ADR measures with constant C and square bound M, the maximal lower truncations are L² bounded uniformly with common bounds B only through order two. Higher derivative bounds may vary with the kernel. Assume AH123On and AH123AntiOn on all group measures, CaoFits at n,k and HLYYGroup at n.
+    The direct_main, direct_low and direct_group proofs give additional routes without assuming the forward horizontal implication. Their hypotheses are in the alignment.
+    HSDC is the higher spatial dimension condition. Cao31 supplies the grid and the stopped-tree estimate of Lemma 3.1 for lifted measures.
+    Cao's Theorem 1.1 gives the horizontal bound from the square estimate. Its reverse implication
+    assumes the horizontal bound and, when k < n, the higher spatial dimension condition with a positive threshold and a positive packing bound at the same regularity constant. The plane estimates come from Cao (4.3)–(4.4) and the testing
+    estimate from the proof of Auscher–Hytönen's Theorem 12.3. The product limit is Hoffman–Jaye's Lemma 2.5.
+    The uniform horizontal estimate is from the proof of Cao’s Proposition 1.2 in Section 4. The symmetric and antisymmetric testing estimates include separate control of constants on bounded supports.
+    The maximal estimate is Hytönen–Liu–Yang–Yang's Corollary 1.1(i).
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CA, math.AP]
+  msc2020: [28A75, 42B20, 35K05, 43A80]
+sources:
+- title: Two Singular Integrals Together Characterize Parabolic Uniform Rectifiability in Every Codimension
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25646287
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25646287
+  relationship: formalizes
+  note: "Preprint. The concept DOI covers all versions. The numbering is from version 1, DOI 10.5281/zenodo.25646288."
+- title: The David–Semmes problem in the Heisenberg group
+  authors: [Mingming Cao]
+  id: "arXiv:2612.21895v1"
+  type: paper
+  location: https://arxiv.org/abs/2612.21895v1
+  relationship: background
+  note: "2026. Theorem 1.1, Proposition 1.2 with Section 4, and the plane estimates (4.3)–(4.4), together with Section 2.1 and Lemma 3.1."
+- title: Orthonormal bases of regular wavelets in spaces of homogeneous type
+  authors: [Pascal Auscher, Tuomas Hytönen]
+  id: "arXiv:1110.5766v3"
+  type: paper
+  location: https://arxiv.org/abs/1110.5766v3
+  relationship: background
+  note: "2011. Quantitative testing estimate from the proof of Theorem 12.3 with the Borel convention of the addendum, arXiv:1503.05397."
+- title: "Addendum to Orthonormal bases of regular wavelets in spaces of homogeneous type"
+  authors: [Pascal Auscher, Tuomas Hytönen]
+  id: "arXiv:1503.05397v1"
+  type: paper
+  location: https://arxiv.org/abs/1503.05397v1
+  relationship: background
+  note: "2015. Page 1, discussion of Proposition 4.5, first case. The measure is defined on the Borel sigma algebra."
+- title: On singular integrals and quantitative rectifiability in parabolic space and the Heisenberg group
+  authors: [John Hoffman, Benjamin Jaye]
+  id: "arXiv:2510.26934v4"
+  type: paper
+  location: https://arxiv.org/abs/2510.26934v4
+  relationship: background
+  note: "2025. Local product limit in Lemma 2.5."
+- title: Boundedness of Calderón–Zygmund operators on non-homogeneous metric measure spaces
+  authors: [T. Hytönen, S. Liu, D. Yang, D. Yang]
+  id: "arXiv:1011.2937v2"
+  type: paper
+  location: https://arxiv.org/abs/1011.2937v2
+  relationship: background
+  note: "2010. Corollary 1.1(i) at exponent two."
+related_formalizations:
+- id: https://github.com/sascha2718/lean-fractal-geometry/commit/2f3f2589cf364811ba240b2195a583cd2228f870
+  relationship: builds-on
+  note: "Two Apache-2.0 files from sascha2718/lean-fractal-geometry supply Cantor set and dust estimates. The new proof adds compact regular examples in every higher codimension and verifies HSDC and failure of the square estimate."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Parabolic heat and scalar criteria for uniform rectifiability and the sharp codimension threshold, given cited estimates
+  abstract: >-
+    For integer d > 0 and 0 < s < d + 2, consider s-ADR measures with a fixed positive regularity constant C. An annular L² bound for either heat kernel together with a scalar annular bound is equivalent to s = k + 2 with integer 0 ≤ k < d and the vertical square estimate. Under the heat bound, a uniform positive lower bound for the length of the time projection of the support in closed support-centered balls divided by the squared radius, for positive radii below the support diameter, is also equivalent to this geometric condition. At s = k + 2 for an integer 0 ≤ k < d, at fixed positive regularity and square bounds there is a uniform power bound for time marginals of support-centered balls of positive radius below the diameter. At s = k + 2 the square estimate is equivalent to HSDC with either heat bound for 0 ≤ k < d ≤ k + 2. HSDC uses the same C and positive threshold and packing constants. For each pair of integers d ≥ k + 3 and k ≥ 0, compact counterexamples exist at s = k + 2 for some positive regularity constant chosen in the construction. On the Heisenberg group of integer parameter n > 0 and integer 0 ≤ k < 2n, the square estimate for (k + 2)-ADR measures is equivalent to simultaneous horizontal Riesz and scalar annular bounds. The parabolic criteria give uniform maximal estimates for smooth spatially odd kernels at fixed data. The group odd estimates are uniform at fixed regularity, square and kernel bounds. These positive results use the outside inputs in the description.
+status:
+  scope: >-
+    Lemma 4.2 has no compared statement. The library includes a slice obstruction, the local product obstruction for j < s < j+2 and a normalized product obstruction including the endpoint j = s. The comparisons cover Theorems 1.1 and 1.2, the scalar and odd kernel estimates of Theorem 3.1, Proposition 4.1, Theorem 5.1, Proposition 6.1 and Corollary 7.1. Lemmas 5.2 and 5.3 support these proofs in the library. The full Lemma 2.1, scaled density remark, weaker time tests and endpoint example in Section 7 are outside this selection.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    group_corollary uses Cao's horizontal forward bound, also argued in the paper. On lifts, square_to_heat, low_codimension, criterion_operators, characterization and main_result take the uniform hypothesis CaoForwardOn. The separate direct_group proof derives it from the general odd class. The maximal conclusion is qualitative.
+    For Proposition 4.1, our proof uses group HLYY11i in every branch and parabolic ProductLimit in parts (a) and (c). These are additional inputs in the tangent argument compared with the paper. For Proposition 4.1 the proof uses bounded maximal truncations on a set of good centers before
+    descending to product support. The pair of annular bounds is written with a common positive constant.
+    For group_corollary the plane and testing estimates need only hold on singleton families. For direct_group, the hypotheses give plane, testing and maximal estimates uniformly across the group measures satisfying their respective hypotheses.
+    For heat, subtract the two restricted Cao components with coefficients chosen for time cancellation and use one or two time derivatives of cut primitives. A separated sum of restricted measures gives uniformity from the fixed-measure maximal theorem.
+    For general kernels finite geometric sums remove the first variation, and a scale-by-scale displacement argument cancels the paired plane integrals. The new plane bounds CaoBestOn and CaoFits are from Cao (4.3)–(4.4). AHPar uses both tests from Auscher–Hytönen 12.3. HLYYUniform and HLYYGroup use the quantitative proof of the same maximal theorem.
+    For Proposition 6.1 the argument takes Cao43_44On on lifts instead of the continuous estimate in Lemma 2.1. A dyadic triangular partition gives discrete entropy estimates and a disjoint covering argument yields power decay.
+    The propagation proof transfers positive discrepancy thresholds, without the full linear comparison in Lemma 2.1.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Parabolic
+  statements:
+  - source: "Corollary 7.1. For fixed integers n > 0 and 0 ≤ k < 2n and a (k + 2)-ADR measure on the Heisenberg group, the vertical square estimate is equivalent to simultaneous L² annular bounds for the horizontal Riesz and scalar kernels. Whenever the equivalent conditions hold, both maximal lower truncations are L² bounded. Given CaoForward and CaoReverse, together with Cao43_44 for all natural n,k and AH123, group ProductLimit and group HLYY11i for every positive integer n."
+    lean: Parabolic.group_corollary
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1, scalar annular implication. Fix integers n > 0 and 0 ≤ k < 2n, set s = k + 2 and fix C,M > 0. Given the plane and testing estimates uniformly on a family of group measures, a common scalar L² annular bound holds on its s-ADR members with regularity constant C and square bound M. Given Cao43_44On and AH123On on the same family."
+    lean: Parabolic.uniform_group_scalar
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, counterexamples. For integers 0 ≤ k and d ≥ k + 3 there exists a compactly supported (k + 2)-ADR measure satisfying HSDC for some positive threshold and bound. Both heat kernels vanish on distinct support pairs and no positive square bound holds. This is unconditional."
+    lean: Parabolic.high_codimension
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4.1(b), dimension. In d > 0 spatial dimensions and for 0 < s < d + 2, assume s-ADR, a positive L² annular bound for time-even heat and a projection bound b > 0. Then s = k + 2 for an integer 0 ≤ k < d. Given HLYY11i in the group of parameter d."
+    lean: Parabolic.projection_dimension
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4.1(b), estimates. Fix integers 0 ≤ k < d, s = k + 2 and C,M,b > 0. For s-ADR measures with regularity constant C, time-even heat L² annular bound M and projection bound b, time spread holds with constant b/16. The relative radii for flat subballs are uniform at every positive tolerance for these fixed data. Given HLYY11i in the group of parameter d."
+    lean: Parabolic.projection_flat
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4.1(a), dimension. In d > 0 spatial dimensions and for 0 < s < d + 2, assume s-ADR and a common positive L² annular bound for the time-even heat and scalar kernels. Then s = k + 2 for an integer 0 ≤ k < d. Given HLYY11i in the group of parameter d and ProductLimit in parabolic space."
+    lean: Parabolic.scalar_dimension
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4.1(a), estimates. Fix integers 0 ≤ k < d, s = k + 2 and C,M > 0. For s-ADR measures with regularity constant C and common L² annular bound M for time-even heat and the scalar kernel, both time spread and flat subballs at every positive tolerance are uniform for these fixed data. Given HLYY11i in the group of parameter d and ProductLimit in parabolic space."
+    lean: Parabolic.scalar_flat
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4.1(c). For integers 0 ≤ k < d ≤ k + 2, s = k + 2, fix C,M,ε > 0 and a positive HSDC packing bound P at the same regularity constant C. For s-ADR measures with regularity constant C, time-even heat annular bound M and HSDC at threshold ε with parameter P, positive time spread and flat subballs at each positive tolerance hold uniformly. Given group HLYY11i at parameter d and parabolic ProductLimit."
+    lean: Parabolic.hsdc_flat
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.1. Fix integers 0 ≤ k < d, s = k + 2, C,b,N > 0 and a function f positive on positive tolerances. For s-ADR measures with regularity constant C, time spread b, flat subballs with relative radii f and time-even heat annular bound N imply a uniform vertical square estimate. Given Cao31 at d,k."
+    lean: Parabolic.propagation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, projection alternative. For integers 0 ≤ k < d, s = k + 2 and fixed C,M,ε > 0, an s-ADR measure with regularity constant C, projection bound ε together with an annular bound M for either heat kernel has a uniform square estimate. Given group HLYY11i at parameter d and Cao31 at d,k."
+    lean: Parabolic.projection_square
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, scalar alternative. For integers 0 ≤ k < d, s = k + 2 and fixed C,M > 0, an s-ADR measure with regularity constant C, scalar annular bound M together with an annular bound M for either heat kernel has a uniform square estimate. Given group HLYY11i at parameter d, parabolic ProductLimit and Cao31 at d,k."
+    lean: Parabolic.scalar_square
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, sufficient conditions in low codimension. For integers 0 ≤ k < d ≤ k + 2, s = k + 2 and fixed C,M,ε > 0, an s-ADR measure with regularity constant C, HSDC at threshold ε with bound M and the same C, together with an annular bound M for either heat kernel has a uniform square estimate. Given group HLYY11i at parameter d, parabolic ProductLimit and Cao31 at d,k."
+    lean: Parabolic.low_codimension_square
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, joint tests imply the geometric condition. Fix an integer d > 0, 0 < s < d + 2 and C,M > 0. For s-ADR measures with regularity constant C, assume an annular bound M for either heat kernel, together with either a scalar annular bound M or a projection bound 1/M. Then s = k + 2 for some integer 0 ≤ k < d and a uniform square estimate holds. The same bound covers measures already satisfying that geometric condition with bound M. Given group HLYY11i at parameter d, parabolic ProductLimit and Cao31 at every k < d."
+    lean: Parabolic.criterion_geometric
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1, scalar maximal estimate. For integers n > 0 and 0 ≤ k < 2n and s = k + 2, assume Cao43_44On and AH123On uniformly on a family of Heisenberg group measures and group HLYY11i at n. Given C,M > 0, the s-ADR measures in that family with constant C and square bound M have a uniform scalar maximal L² bound."
+    lean: Parabolic.uniform_group_scalar_max
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, heat estimates from geometry. For integers 0 ≤ k < d and s = k + 2, fix C,M > 0. The s-ADR measures with regularity constant C and square bound M have a common positive forward and time-even heat annular bound. Given CaoForwardOn, Cao43_44On, AH123On and AH123AntiOn on the lifted family at group parameter d."
+    lean: Parabolic.square_to_heat
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, low codimensions. For integers 0 ≤ k < d ≤ k + 2, s = k + 2 and s-ADR with fixed C > 0, the square estimate is equivalent to HSDC with either heat annular bound. A common positive square bound gives a uniform positive HSDC threshold and common positive packing and heat bounds for both kernels. For each fixed positive threshold, a common positive packing and heat bound gives a uniform positive square bound. HSDC uses the same C. Assume group HLYY11i and parabolic ProductLimit in every positive integer dimension d. Both testing estimates hold uniformly on lifts at each d. Assume Cao31 and the two family estimates CaoForwardOn and Cao43_44On on lifts for every pair of integers 0 ≤ k < d ≤ k + 2."
+    lean: Parabolic.low_codimension
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, annular and maximal estimates. Fix an integer d > 0, 0 < s < d + 2 and C,M > 0. For s-ADR measures with constant C, assume either the geometric condition with square bound M, or the following pair of tests. The first test is an annular bound M for either heat kernel. The second is either a scalar annular bound M or a projection bound 1/M. The geometric condition and all three annular and maximal bounds hold with one uniform constant. Assume group HLYY11i and parabolic ProductLimit at d. Both testing estimates hold uniformly on lifts. Assume Cao31 and the two family estimates CaoForwardOn and Cao43_44On on lifts for every integer 0 ≤ k < d."
+    lean: Parabolic.criterion_operators
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 6.1. For integers 0 ≤ k < d, s = k + 2 and fixed C,M > 0, each s-ADR measure with constant C and square bound M satisfies the time power estimate with uniform positive W and θ. In every open support-centered ball of radius 0 < r < D, the mass over any Borel set U of times is at most W times r to the power s times the θ-th power of the ratio of the length of U to r². Given Cao43_44On at d,k on the family of lifts."
+    lean: Parabolic.square_to_power
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, equivalent criteria and power estimate. Fix an integer d > 0, 0 < s < d + 2 and C,M > 0. For s-ADR measures with constant C, assume geometry with square bound M or the following two tests together. The first is an annular bound M for either heat kernel. The second is either the scalar annular bound M or a time projection bound 1/M. Then geometry, both heat bounds, the scalar bound, their three maximal estimates, a positive projection bound and the time power estimate all hold with uniform constants. Assume group HLYY11i and parabolic ProductLimit at d. Both testing estimates hold uniformly on lifts. Assume Cao31 and the two family estimates CaoForwardOn and Cao43_44On on lifts for every integer 0 ≤ k < d. This statement excludes the separate maximal claim for general spatially odd kernels."
+    lean: Parabolic.characterization
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1, parabolic odd kernels. Fix integers 0 ≤ k < d, s = k + 2 and positive constants C,M. For s-ADR measures with regularity constant C and square bound M, the maximal lower truncations are L² bounded uniformly with common bounds B only through order two. Higher derivative bounds may vary with the kernel. Assume AHPar and HLYYUniform at d and CaoBestOn at d,k on lifts."
+    lean: Parabolic.square_to_odd_three
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1. In every positive integer dimension d, for 0 < s < d + 2 and positive C,M, assume s-ADR with constant C. The hypothesis is either the geometric condition with square bound M or an annular bound M for either heat kernel together with a scalar annular bound M or a projection bound 1/M. Each analytic alternative in Criterion includes a heat test. The conclusions include geometry, the three named annular and maximal bounds, the projection lower bound, the time power estimate and a separate uniform maximal bound for each choice of odd kernel bounds B. Assume group HLYY11i, parabolic ProductLimit, AHPar and HLYYUniform at every positive d and AH123On and AH123AntiOn on all lifts at each such d. Assume Cao31, CaoForwardOn, Cao43_44On and CaoBestOn for every pair 0 ≤ k < d, with the last three on the lifted family."
+    lean: Parabolic.main_result
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1, Heisenberg odd kernels. Fix integers n > 0 and 0 ≤ k < 2n, s = k + 2 and positive C,M. For s-ADR measures with constant C and square bound M, the maximal lower truncations are L² bounded uniformly with common bounds B only through order two. Higher derivative bounds may vary with the kernel. Assume AH123On and AH123AntiOn on all group measures, CaoFits at n,k and HLYYGroup at n."
+    lean: Parabolic.uniform_group_odd_three
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 with all conclusions and numerical conditions of main_result. At every positive integer d assume group HLYY11i, parabolic ProductLimit, AH123On on lifts, AHPar and HLYYUniform. At every integer pair 0 ≤ k < d assume Cao31 and CaoBestOn on lifts."
+    lean: Parabolic.direct_main
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 for all integers 0 ≤ k < d ≤ k + 2 with the same bounds and conditions as low_codimension. Use the hypotheses of direct_main, restricting Cao31 and CaoBestOn to these pairs."
+    lean: Parabolic.direct_low
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 7.1 with the dimensions and conclusions of group_corollary. Assume CaoReverse. At every positive group parameter n assume group ProductLimit, HLYYGroup, AH123On and AH123AntiOn on all group measures. Assume CaoFits for every integer pair 0 ≤ k < 2n."
+    lean: Parabolic.direct_group
+    module: RegistryChallenge
+    status: proved

@@ -1,0 +1,11 @@
+Third-party source files
+
+lean/Parabolic/Dust/GeometricMeasureTheory/Covering/FourCornerDust.lean
+Adapted from https://github.com/sascha2718/lean-fractal-geometry/blob/2f3f2589cf364811ba240b2195a583cd2228f870/GeometricMeasureTheory/Covering/FourCornerDust.lean
+This third-party file from sascha2718 retains its Apache-2.0 license. We extracted the measure estimates, converted the imports and sections to module syntax and updated the API for the uniform law.
+
+lean/Parabolic/Dust/GeometricMeasureTheory/Hausdorff/CantorSets.lean
+Adapted from https://github.com/sascha2718/lean-fractal-geometry/blob/2f3f2589cf364811ba240b2195a583cd2228f870/GeometricMeasureTheory/Hausdorff/CantorSets.lean
+This third-party file from sascha2718 retains its Apache-2.0 license. We extracted the measure estimates, converted the imports and sections to module syntax and updated the API for the uniform law.
+
+The full third-party terms are in licenses/Apache-2.0.txt.
